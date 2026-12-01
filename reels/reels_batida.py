@@ -35,7 +35,8 @@ def ease(x):
 # ------------------------------------------------------------ trilha e grade
 tr = cfg.get("trilha", {})
 subprocess.run([sys.executable, "-I", os.path.join(HERE, "batida.py"), "trilha.wav",
-                str(tr.get("bpm", 130)), str(tr.get("compassos", 6)), str(tr.get("intro", 4))], check=True)
+                str(tr.get("bpm", 130)), str(tr.get("compassos", 6)), str(tr.get("intro", 4)),
+                tr.get("estilo", "phonk")], check=True)
 grid = json.load(open("trilha.json"))
 B, DROP, FIM, TOTAL = grid["beat"], grid["drop"], grid["fim"], grid["total"]
 KICKS = grid["bumbos"] + [FIM]
@@ -46,6 +47,8 @@ os.makedirs("quadros", exist_ok=True)
 SRC = {}
 for name, path in cfg["fontes"].items():
     d = f"quadros/{name}"
+    if name == "logo":
+        continue
     if path.lower().endswith((".jpg", ".jpeg", ".png")):
         img = cv2.imread(path)
         h, w = img.shape[:2]
@@ -66,8 +69,13 @@ def src_frame(name, t):
     s = SRC[name]
     if "foto" in s:
         return s["foto"]
-    i = int(np.clip(t * FPS, 0, s["n"] - 1)) + 1
-    return cv2.imread(f"{s['dir']}/{i:05d}.jpg")
+    x = float(np.clip(t * FPS, 0, s["n"] - 1))
+    i = int(x); fr = x - i
+    a = cv2.imread(f"{s['dir']}/{i + 1:05d}.jpg")
+    if fr < 0.15 or i + 2 > s["n"]:
+        return a
+    b = cv2.imread(f"{s['dir']}/{i + 2:05d}.jpg")
+    return cv2.addWeighted(a, 1 - fr, b, fr, 0)
 
 
 # ------------------------------------------------------------ linha do tempo
@@ -101,7 +109,50 @@ def hit(t, times, dur):
     return 1 - (t - max(past)) / dur if past else 0.0
 
 
+LOGO = None
+
+
+def render_logo(p, t):
+    """fundo preto, logo entra com impacto (escala + RGB + tremor), brilho passando."""
+    global LOGO
+    if LOGO is None:
+        lg = cv2.imread(cfg["fontes"]["logo"], cv2.IMREAD_UNCHANGED)
+        sc = W * p.get("largura", 0.78) / lg.shape[1]
+        LOGO = cv2.resize(lg, (int(lg.shape[1] * sc), int(lg.shape[0] * sc)), interpolation=cv2.INTER_AREA)
+    lt = t - p["t0"]
+    q = min(lt / 0.32, 1.0)
+    c = 1.7
+    back = 1 + (c + 1) * (q - 1) ** 3 + c * (q - 1) ** 2
+    scale = 1.35 - 0.35 * back
+    shake = max(0, 1 - lt / 0.35)
+    dx, dy = rng.uniform(-1, 1, 2) * 22 * shake
+    a = LOGO[..., 3].astype(np.float32) / 255
+    h, w = a.shape
+    M = cv2.getRotationMatrix2D((w / 2, h / 2), -4 * shake, scale)
+    M[0, 2] += (W - w) / 2 + dx
+    M[1, 2] += (H - h) / 2 - 60 + dy
+    am = cv2.warpAffine(a, M, (W, H))
+    fr = np.zeros((H, W, 3), np.float32)
+    col = np.array([245, 248, 255], np.float32)
+    split = int(18 * shake)
+    fr[..., 0] = np.roll(am, split, axis=1) * col[0]
+    fr[..., 1] = am * col[1]
+    fr[..., 2] = np.roll(am, -split, axis=1) * col[2]
+    # brilho atravessando a logo (faixa diagonal)
+    sw = (lt - 0.45) / 0.55
+    if 0 <= sw <= 1:
+        gx, gy = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+        band = np.exp(-(((gx + gy * 0.5) - (-400 + sw * (W + H * 0.5 + 800))) / 70) ** 2)
+        fr += (band * am)[..., None] * 255 * 0.9
+    # brilho suave em volta (glow)
+    glow = cv2.GaussianBlur(am, (0, 0), 25) * (0.35 + 0.4 * shake)
+    fr += glow[..., None] * np.array([255, 235, 210], np.float32)
+    return fr
+
+
 def render_plano(p, t, extra_angle=0.0, extra_scale=1.0):
+    if p.get("logo"):
+        return render_logo(p, t)
     lt = t - p["t0"]
     img = src_frame(p["fonte"], p.get("ini", 0) + lt * p.get("vel", 1.0))
     z0, z1 = p.get("zoom", [1.0, 1.08])
@@ -209,12 +260,23 @@ for n in range(nfr):
 enc.stdin.close(); enc.wait()
 
 # ------------------------------------------------------------ cor, grão, áudio, esmaecer
+sys.path.insert(0, HERE)
+import musica  # noqa: E402
+sfx = np.zeros((int(musica.SR * (TOTAL + 1)), 2))
+for c, pp in zip(CUTS, planos[1:]):
+    if pp.get("transicao") in ("giro", "zoom", "flash") or pp.get("logo"):
+        w_ = musica.whoosh() * cfg.get("volume_whoosh", 0.5)
+        st = max(c - 0.62, 0)  # o "brilho" do whoosh cai em cima do corte
+        musica.add(sfx[:, 0], int(st * musica.SR), w_); musica.add(sfx[:, 1], int(st * musica.SR), w_)
+musica.save_raw("efeitos.wav", sfx)
 grade = ("curves=r='0/0.02 0.5/0.53 1/0.97':g='0/0.02 0.5/0.49 1/0.94':b='0/0.06 0.5/0.47 1/0.88',"
          "eq=contrast=1.14:saturation=1.08,vignette=angle=PI/7,noise=alls=6:allf=t")
 fade = cfg.get("esmaecer", 1.0)
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "video_mudo.mp4", "-i", "trilha.wav", "-filter_complex",
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "video_mudo.mp4", "-i", "trilha.wav", "-i", "efeitos.wav",
+                "-filter_complex",
                 f"[0:v]{grade},fade=t=out:st={TOTAL - fade:.2f}:d={fade:.2f}[v];"
-                f"[1:a]loudnorm=I=-11:TP=-1:LRA=9,afade=t=out:st={TOTAL - fade:.2f}:d={fade:.2f}[a]",
+                f"[1:a][2:a]amix=inputs=2:normalize=0:duration=first,"
+                f"loudnorm=I=-11:TP=-1:LRA=9,afade=t=out:st={TOTAL - fade:.2f}:d={fade:.2f}[a]",
                 "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "19", "-maxrate", "10M",
                 "-bufsize", "20M", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
                 "-shortest", "-movflags", "+faststart", cfg["saida"]], check=True)

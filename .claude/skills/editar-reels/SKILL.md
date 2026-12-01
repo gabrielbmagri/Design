@@ -60,7 +60,13 @@ Quando ele mandar fotos/vídeos curtos de um resultado (ex.: corte de cabelo) e 
   RGB na caixa, giro com desfoque entre planos, flash no drop e no fim, vibração,
   dupla exposição (um vídeo "por cima" do outro), CONTORNO DE RAIO elétrico em volta da
   pessoa (núcleo branco + brilho azul), cor de cinema, grão e esmaecer no fim.
-- Exemplo: `reels/projetos/barbearia-corte/config.json`.
+- Trilha `estilo: "trap"` (140 BPM, sino sombrio, chimbal com tercinas, 808) ou `"phonk"`
+  (cowbell). Câmera lenta suave (`vel` < 1 mistura quadros), whoosh com brilho em cada
+  transição, e cena final `{"logo": true}`: logo da marca no fundo PRETO entrando com
+  impacto (escala, RGB, tremor, flash), brilho atravessando e esmaecer.
+- Barbearia Rei do Disfarce: logo recortada em `reels/projetos/rei-do-disfarce/logo.png`;
+  máx. 12 s, ~4 s de cada vídeo na ordem que ele mandar, sem legenda nem narração.
+- Exemplos: `reels/projetos/barbearia-corte/config.json`, `reels/projetos/rei-do-disfarce/config.json`.
 
 ## Ferramentas (pasta `reels/` do repositório)
 

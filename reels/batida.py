@@ -73,6 +73,14 @@ def cowbell(freq, dur=0.2):
     return x * env(n, 0.002, 13) * 0.32
 
 
+def bell(freq, dur=0.9):
+    """sino escuro de trap (parciais inarmônicas)."""
+    n = int(SR * dur); t = np.arange(n) / SR
+    x = sum(a * np.sin(2 * np.pi * freq * r * t) * np.exp(-t * d)
+            for r, a, d in [(1, 1, 4), (2.76, 0.45, 9), (5.4, 0.2, 16), (0.5, 0.25, 3)])
+    return x * np.minimum(t / 0.003, 1) * 0.28
+
+
 def riser(dur):
     n = int(SR * dur); t = np.arange(n) / SR
     nz = rng.standard_normal(n)
@@ -96,7 +104,7 @@ def hz(m):
     return 440 * 2 ** ((m - 69) / 12)
 
 
-def make(bpm=130, bars=6, intro_beats=4):
+def make(bpm=130, bars=6, intro_beats=4, estilo="phonk"):
     b = 60 / bpm
     drop = intro_beats * b
     end = drop + bars * 4 * b
@@ -108,9 +116,13 @@ def make(bpm=130, bars=6, intro_beats=4):
     roots = [42, 42, 38, 40]  # F#  F#  D  E  (uma por compasso)
     kicks, snares = [], []
 
-    # intro: cowbell abafado + riser
+    trap = estilo == "trap"
+    if trap:
+        mel = [72, 75, 79, 75, 74, 75, 72, 67]  # Dó menor, sino sombrio
+        roots = [36, 36, 32, 34]
+    # intro: melodia abafada + riser
     for i in range(intro_beats * 2):
-        cb = lp(cowbell(hz(mel[i % 8])), 25)
+        cb = lp(bell(hz(mel[i % 8])) if trap else cowbell(hz(mel[i % 8])), 25)
         add(L, i * b / 2, cb, 0.6); add(R, i * b / 2, cb, 0.6)
     rs = riser(drop)
     add(L, 0, rs, 0.5); add(R, 0, rs, 0.5)
@@ -126,10 +138,12 @@ def make(bpm=130, bars=6, intro_beats=4):
         x = b808(hz(r), 4 * b * 0.95, glide)
         add(L, t0, x); add(R, t0, x)
         # bumbo: 1, "e" do 2, (3,5 nos compassos pares)
-        for kb in ([0, 1.5] + ([2.5] if bar % 2 == 0 else [3.25])):
+        kpat = ([0, 1.75, 2.5] if bar % 2 == 0 else [0, 0.75, 2.75, 3.5]) if trap else \
+            ([0, 1.5] + ([2.5] if bar % 2 == 0 else [3.25]))
+        for kb in kpat:
             add(L, t0 + kb * b, kick()); add(R, t0 + kb * b, kick()); kicks.append(round(t0 + kb * b, 4))
         # caixa (clap) no 2 e no 4
-        for sb in (1, 3):
+        for sb in ((2, 3.5, 3.75) if (trap and bar % 2 == 1) else (2,) if trap else (1, 3)):
             c = clap()
             add(L, t0 + sb * b, c, 0.9); add(R, t0 + sb * b, c, 0.8); snares.append(round(t0 + sb * b, 4))
         # chimbal em colcheias, com rajada de 1/32 no fim de compassos ímpares
@@ -140,10 +154,20 @@ def make(bpm=130, bars=6, intro_beats=4):
             for k in range(8):
                 add(L, t0 + 3.5 * b + k * b / 16, hat(), 0.5 + k * 0.05)
                 add(R, t0 + 3.5 * b + k * b / 16, hat(), 0.5 + k * 0.05)
-        # cowbell phonk
+        # chimbal em semicolcheias com tercinas (trap)
+        if trap:
+            for k in range(16):
+                add(L, t0 + k * b / 4, hat(), 0.45); add(R, t0 + k * b / 4, hat(), 0.55)
+            for k in range(6):  # rolo em tercina no 2º tempo
+                add(L, t0 + 1 * b + k * b / 6, hat(), 0.5); add(R, t0 + 1 * b + k * b / 6, hat(), 0.5)
+        # melodia: cowbell (phonk) ou sino (trap)
         for k in range(8):
             if last and k > 3:
                 break
+            if trap:
+                bl = bell(hz(mel[(bar * 8 + k) % 8]))
+                add(L, t0 + k * b / 2, bl, 0.6); add(R, t0 + k * b / 2, bl, 0.6)
+                continue
             cb = cowbell(hz(mel[(bar * 8 + k) % 8] + (12 if bar >= 2 and k in (2, 6) else 0)))
             pan = 0.35 if k % 2 else 0.65
             add(L, t0 + k * b / 2, cb, 1 - pan); add(R, t0 + k * b / 2, cb, pan)
@@ -165,7 +189,8 @@ if __name__ == "__main__":
     bpm = float(sys.argv[2]) if len(sys.argv) > 2 else 130
     bars = int(sys.argv[3]) if len(sys.argv) > 3 else 6
     intro = int(sys.argv[4]) if len(sys.argv) > 4 else 4
-    x, grid = make(bpm, bars, intro)
+    estilo = sys.argv[5] if len(sys.argv) > 5 else "phonk"
+    x, grid = make(bpm, bars, intro, estilo)
     with wave.open(out, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((x * 32767).astype(np.int16).tobytes())

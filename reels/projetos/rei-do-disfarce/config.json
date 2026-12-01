@@ -1,0 +1,21 @@
+{
+ "fontes": {"a": "src/a.mov", "b": "src/b.mov", "c": "src/c.mov", "logo": "logo.png"},
+ "trilha": {"bpm": 140, "compassos": 5, "intro": 4, "estilo": "trap"},
+ "planos": [
+  {"fonte": "a", "batidas": 4, "ini": 0.2, "vel": 0.45, "zoom": [1.0, 1.12]},
+  {"fonte": "a", "batidas": 2, "ini": 2.0, "vel": 1.6, "transicao": "zoom", "zoom": [1.0, 1.05]},
+  {"fonte": "a", "batidas": 2, "ini": 9.4, "vel": 1.3, "zoom": [1.05, 1.0], "vibrar": true},
+  {"fonte": "b", "batidas": 2, "ini": 0.5, "vel": 1.0, "transicao": "giro"},
+  {"fonte": "b", "batidas": 2, "ini": 2.6, "vel": 0.45, "zoom": [1.05, 1.15]},
+  {"fonte": "b", "batidas": 2, "ini": 3.8, "vel": 1.0, "transicao": "flash"},
+  {"fonte": "b", "batidas": 2, "ini": 5.0, "vel": 0.85, "zoom": [1.1, 1.0], "vibrar": true},
+  {"fonte": "c", "batidas": 2, "ini": 0.3, "vel": 0.5, "transicao": "flash", "zoom": [1.12, 1.0]},
+  {"fonte": "c", "batidas": 2, "ini": 2.2, "vel": 1.4, "transicao": "zoom"},
+  {"fonte": "c", "batidas": 2, "ini": 6.0, "vel": 0.55, "raio": 0.6, "zoom": [1.0, 1.1]},
+  {"fonte": "c", "batidas": 2, "ini": 12.0, "vel": 1.0, "transicao": "giro", "raio": 1.0},
+  {"logo": true, "batidas": 4}
+ ],
+ "saida": "reels_rei_do_disfarce.mp4",
+ "esmaecer": 0.45,
+ "volume_whoosh": 0.45
+}
