@@ -143,10 +143,40 @@ def whoosh():
     return w + chime
 
 
+def glitch():
+    """falha digital: rajadas picotadas e bit-crush, ~0.3 s."""
+    rng = np.random.default_rng(9)
+    n = int(SR * 0.32); x = np.zeros(n)
+    t = 0
+    while t < n:
+        ln = int(SR * rng.uniform(0.012, 0.04))
+        f = rng.uniform(300, 2400)
+        tt = np.arange(ln) / SR
+        seg = np.sign(np.sin(2 * np.pi * f * tt)) * 0.5 + rng.standard_normal(ln) * 0.3
+        seg = np.round(seg * 4) / 4  # bit-crush
+        x[t:t + ln] = seg[: max(0, min(ln, n - t))] * rng.uniform(0.4, 1.0)
+        t += ln + int(SR * rng.uniform(0.0, 0.015))
+    return np.convolve(x, np.ones(3) / 3, "same") * 0.6
+
+
+def shutter():
+    """clique de câmera + brilho, ~0.4 s."""
+    n = int(SR * 0.4); t = np.arange(n) / SR
+    rng = np.random.default_rng(4)
+    nz = rng.standard_normal(n)
+    clk = (nz - np.convolve(nz, np.ones(8) / 8, "same")) * (np.exp(-t * 120) + 0.6 * np.exp(-np.clip(t - 0.06, 0, None) * 140) * (t > 0.06))
+    shine = sum(np.sin(2 * np.pi * f * t) * a for f, a in [(2637, 1), (3951, 0.5)]) * np.exp(-t * 9) * 0.25
+    return clk * 0.8 + shine
+
+
 if __name__ == "__main__":
     kind, path = sys.argv[1], sys.argv[2]
     if kind == "trilha":
         save(path, trilha(float(sys.argv[3]), sys.argv[4] if len(sys.argv) > 4 else "aconchego"))
+    elif kind == "glitch":
+        save(path, glitch())
+    elif kind == "flash":
+        save(path, shutter())
     else:
         save(path, whoosh())
     print("ok", path)

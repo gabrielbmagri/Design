@@ -68,6 +68,19 @@ Quando ele mandar fotos/vídeos curtos de um resultado (ex.: corte de cabelo) e 
   máx. 12 s, ~4 s de cada vídeo na ordem que ele mandar, sem legenda nem narração.
 - Exemplos: `reels/projetos/barbearia-corte/config.json`, `reels/projetos/rei-do-disfarce/config.json`.
 
+## Sempre usar as skills e referências do repositório (pedido dele)
+
+Antes de editar, ler na branch `main` as skills `hyperframes` (contrato + `references/types/vertical.md`,
+`types/music.md`, `motion.md`), `hyperframes-registry`, `media-use`, `video-use` e `referencias-visuais`, e seguir:
+- QUADRO 0 = GANCHO: o resultado/rosto já no primeiro quadro, nítido, nunca preto nem logo.
+- 3–5 tipos de transição, cada uma com causa na tela; cortes secos só dentro da cena.
+- Densidade de cortes segue a energia da música (nem todo corte em toda batida).
+- Grade de batidas calculada por índice (`npx hyperframes beats` para conferir).
+- Cor por `npx hyperframes media-treatment`; efeitos de shader não saem no render por software:
+  fazer falha/RGB como asset pronto com ffmpeg.
+- Autoavaliação no MP4 final (quadros nos cortes, loudness) antes de entregar; registrar em REVIEW.md.
+- Projeto modelo: `reels/projetos/rei-do-disfarce/hyperframes/`.
+
 ## Ferramentas (pasta `reels/` do repositório)
 
 - `reels/transcrever.py <video_ou_audio> words.json [medium]`: transcrição palavra a
