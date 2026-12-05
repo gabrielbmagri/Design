@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Cormorant; src: url(fonts/CormorantGaramond[wght].ttf); font-weight: 300 700; }
+  @font-face { font-family: Cormorant; src: url(fonts/CormorantGaramond-Italic[wght].ttf); font-style: italic; font-weight: 300 700; }
+  @font-face { font-family: Pinyon; src: url(fonts/PinyonScript-Regular.ttf); }
+  @font-face { font-family: Montserrat; src: url(fonts/Montserrat[wght].ttf); font-weight: 100 900; }
+  :root {
+    --paper: #F8F4EE;        /* off-white quente */
+    --paper-2: #EFE6D8;
+    --wine: #6E1420;         /* vinho da marca */
+    --gold: #B8924F;         /* dourado champanhe (legível no claro) */
+    --gold-lt: #E6CF9F;
+    --ink: #2F2622;          /* texto */
+    --W: 1080px; --H: 1350px;
+  }
+  body.story { --H: 1920px; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: var(--W); height: var(--H); overflow: hidden;
+    background: radial-gradient(70% 55% at 22% 38%, #FFFDF9 0%, var(--paper) 55%, var(--paper-2) 100%); }
+  .l { position: absolute; }
+  /* foto: esmaece para o fundo (esquerda, topo e base) */
+  .foto { left: var(--px); top: var(--py); width: var(--pw);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.35) 160px, #000 420px),
+                        linear-gradient(180deg, transparent 0, #000 140px, #000 calc(100% - 300px), transparent 100%);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+  #bg { filter: saturate(.92) brightness(1.03); }
+  #pessoa { filter: saturate(.92) brightness(1.03); }
+  /* véu claro por cima da foto para tudo ornar com o branco */
+  #veu { inset: 0; background: rgba(248,244,238,.42); }
+  #veu2 { inset: 0; background: linear-gradient(0deg, rgba(248,244,238,.95) 0%, rgba(248,244,238,0) 20%); }
+  #moldura { inset: 30px; border: 1.5px solid rgba(184,146,79,.55); }
+  #moldura:after { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(184,146,79,.25); }
+  #k { font: 500 21px/1 Montserrat; letter-spacing: .5em; color: var(--gold); text-transform: uppercase;
+       display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+  #k:before { content: ""; width: 54px; height: 1.5px; background: var(--gold); }
+  #n25 { font: 300 var(--n25)/0.78 Cormorant; letter-spacing: -.04em;
+         background: linear-gradient(165deg, #E9D4A6 5%, #C9A564 45%, #9E7A3E 95%);
+         -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #n25o { font: 300 var(--n25)/0.78 Cormorant; letter-spacing: -.04em; color: transparent;
+          -webkit-text-stroke: 1.3px rgba(110,20,32,.38); }
+  #script { font: 400 var(--sc)/.92 Pinyon; color: var(--wine); transform: rotate(-5deg); transform-origin: 0 50%; white-space: nowrap; }
+  #script b { font-weight: 400; color: var(--wine); }
+  #frase { font: italic 400 var(--fr)/1.3 Cormorant; color: rgba(47,38,34,.88); }
+  #frase em { font-style: italic; font-weight: 600; color: var(--wine); }
+  #assin { display: flex; align-items: center; gap: 22px; }
+  #mono { width: 92px; height: 92px; border-radius: 50%; border: 1.5px solid var(--gold); display: grid; place-items: center;
+          font: 500 40px/1 Cormorant; color: var(--wine); position: relative; background: rgba(255,255,255,.55); }
+  #mono:after { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 1px solid rgba(184,146,79,.45); }
+  #nome { font: 600 46px/1 Cormorant; letter-spacing: .05em; color: var(--ink); white-space: nowrap; }
+  #nome i { font-style: italic; font-weight: 500; color: var(--wine); letter-spacing: .02em; }
+  #prof { font: 500 15px/1 Montserrat; letter-spacing: .5em; color: var(--gold); margin-top: 12px; text-transform: uppercase; }
+  #grain { inset: 0; width: var(--W); height: var(--H); opacity: .05; mix-blend-mode: multiply; }
+</style>
+</head>
+<body>
+  <img id="bg" class="l foto" src="bg2.jpg">
+  <div id="veu" class="l"></div>
+  <!-- "25" por trás da pessoa -->
+  <div id="n25o" class="l">25</div>
+  <div id="n25" class="l">25</div>
+  <img id="pessoa" class="l foto" src="pessoa2.png">
+  <div id="veu2" class="l"></div>
+  <div id="moldura" class="l"></div>
+  <div id="k" class="l">Jubileu de prata</div>
+  <div id="script" class="l">anos de<br><b style="margin-left:.55em">advocacia</b></div>
+  <div id="frase" class="l">Vinte e cinco anos de <em>ética, dedicação</em><br>e gratidão a cada cliente.</div>
+  <div id="assin" class="l">
+    <div id="mono">AT</div>
+    <div><div id="nome">Anderson <i>Teca</i></div><div id="prof">Advogado</div></div>
+  </div>
+  <svg id="grain" class="l"><filter id="nz"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="25"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .9 0"/></filter><rect width="100%" height="100%" filter="url(#nz)"/></svg>
+<script>
+  const f = new URLSearchParams(location.search).get('f') || 'feed';
+  const S = document.body.style;
+  const set = (id, css) => Object.assign(document.getElementById(id).style, css);
+  if (f === 'story') {
+    document.body.classList.add('story');
+    S.setProperty('--px', '250px'); S.setProperty('--py', '230px'); S.setProperty('--pw', '1250px');
+    S.setProperty('--n25', '640px'); S.setProperty('--sc', '124px'); S.setProperty('--fr', '40px');
+    set('k', { left: '72px', top: '300px' });
+    set('n25', { left: '40px', top: '380px' }); set('n25o', { left: '56px', top: '396px' });
+    set('script', { left: '64px', top: '850px' });
+    set('frase', { left: '76px', top: '1180px', width: '560px' });
+    set('assin', { left: '68px', top: '1500px' });
+  } else {
+    S.setProperty('--px', '330px'); S.setProperty('--py', '40px'); S.setProperty('--pw', '1120px');
+    S.setProperty('--n25', '600px'); S.setProperty('--sc', '112px'); S.setProperty('--fr', '36px');
+    set('k', { left: '72px', top: '140px' });
+    set('n25', { left: '40px', top: '200px' }); set('n25o', { left: '56px', top: '216px' });
+    set('script', { left: '62px', top: '610px' });
+    set('frase', { left: '74px', top: '905px', width: '520px' });
+    set('assin', { left: '68px', top: '1140px' });
+  }
+</script>
+</body>
+</html>
