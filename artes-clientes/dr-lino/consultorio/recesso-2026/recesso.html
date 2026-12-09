@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Playfair; src: url(fonts/PlayfairDisplay.ttf); font-weight: 400 900; }
+  @font-face { font-family: Montserrat; src: url("fonts/Montserrat[wght].ttf"); font-weight: 100 900; }
+  :root { --bg: #F9F8F4; --navy: #17203A; --red: #B5262A; --soft: #F4E4E4; --gray: #5C5F68; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: var(--H, 1350px); overflow: hidden; background: var(--bg); font-family: Montserrat, sans-serif; color: var(--navy); }
+  body.story { --H: 1920px; }
+  .page { position: relative; width: 1080px; height: var(--H, 1350px); display: flex; flex-direction: column; align-items: center; }
+  .curva { position: absolute; fill: none; stroke: var(--red); stroke-width: 2.2; }
+  #logo { width: 280px; margin-top: var(--logo-top, 50px); }
+  .pill { margin-top: var(--pill-top, 40px); display: inline-flex; align-items: center; gap: 14px; background: var(--red); color: #fff;
+          font: 700 21px/1 Montserrat; letter-spacing: .32em; padding: 17px 32px 17px 28px; border-radius: 40px; }
+  .pill svg { width: 24px; height: 24px; }
+  h1 { margin-top: 26px; text-align: center; font: 700 var(--h1, 70px)/1.08 Playfair; letter-spacing: -.005em; }
+  h1 em { font-style: normal; color: var(--red); }
+  .datas { margin-top: var(--datas-top, 44px); display: flex; align-items: center; gap: 26px; }
+  .cal { width: var(--calw, 360px); background: #fff; border-radius: 26px; overflow: hidden; box-shadow: 0 22px 44px rgba(23,32,58,.12); text-align: center; }
+  .cal .rot { font: 700 16px/1 Montserrat; letter-spacing: .26em; color: var(--gray); padding-top: 18px; }
+  .cal .mes { font: 700 22px/1 Montserrat; letter-spacing: .4em; color: #fff; padding: 18px 0 17px; }
+  .cal.ate .mes { background: var(--red); } .cal.volta .mes { background: var(--navy); }
+  .cal .rot { background: #fff; }
+  .cal .dia { font: 700 var(--dia, 150px)/1 Playfair; letter-spacing: -.03em; margin-top: 12px; }
+  .cal.ate .dia { color: var(--navy); } .cal.volta .dia { color: var(--red); }
+  .cal .sem { font: 500 26px/1 Montserrat; color: var(--gray); margin: 8px 0 30px; }
+  .seta { width: 46px; height: 46px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; flex-shrink: 0; }
+  .seta svg { width: 24px; height: 24px; }
+  .msg { margin-top: var(--msg-top, 46px); text-align: center; font: 400 30px/1.45 Montserrat; color: var(--gray); }
+  .msg b { color: var(--navy); font-weight: 700; }
+  .msg .festas { display: block; margin-top: 8px; font: italic 600 34px/1.2 Playfair; color: var(--red); }
+  .contatos { margin-top: var(--cont-top, 40px); display: flex; gap: 26px; }
+  .ct { display: flex; align-items: center; gap: 16px; background: #fff; border: 1.5px solid #ECE9E3; border-radius: 22px; padding: 16px 24px 16px 16px; }
+  .ct .ic { width: 52px; height: 52px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; }
+  .ct .ic svg { width: 26px; height: 26px; }
+  .ct small { display: block; font: 700 14px/1 Montserrat; letter-spacing: .24em; color: var(--red); margin-bottom: 6px; }
+  .ct b { font: 700 31px/1 Montserrat; color: var(--navy); }
+  .rodape { position: absolute; left: 0; right: 0; bottom: 0; height: 96px; background: var(--red); color: #fff; display: flex; align-items: center;
+            justify-content: center; gap: 14px; font: 500 25px/1 Montserrat; }
+  .rodape svg { width: 26px; height: 26px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <svg class="curva" style="right:-40px;top:-60px" width="420" height="180" viewBox="0 0 420 180"><path d="M20 0 C 90 120, 260 170, 420 140"/></svg>
+  <svg class="curva" id="curva2" style="left:-30px;bottom:96px" width="230" height="190" viewBox="0 0 230 190"><path d="M0 40 C 60 100, 130 160, 205 190"/></svg>
+
+  <img id="logo" src="logo_drlino.png" alt="Dr. Lino Centro Médico">
+  <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5" stroke-linecap="round"/></svg>RECESSO DE FIM DE ANO</div>
+  <h1>Nossa agenda faz<br>uma <em>pausa</em> para as festas</h1>
+
+  <div class="datas">
+    <div class="cal ate"><div class="mes">DEZEMBRO</div><div class="rot">ATENDIMENTO ATÉ</div><div class="dia">16</div><div class="sem">quarta-feira</div></div>
+    <div class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="#B5262A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="cal volta"><div class="mes">JANEIRO</div><div class="rot">RETORNO EM</div><div class="dia">11</div><div class="sem">segunda-feira</div></div>
+  </div>
+
+  <p class="msg">Programe sua consulta <b>com antecedência.</b><span class="festas">Boas festas e um feliz 2027!</span></p>
+
+  <div class="contatos">
+    <div class="ct"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#B5262A" stroke-width="2" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z"/></svg></div><div><small>WHATSAPP</small><b>(21) 96986-7610</b></div></div>
+    <div class="ct"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#B5262A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L7.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2z"/></svg></div><div><small>TELEFONE</small><b>(21) 2655-6899</b></div></div>
+  </div>
+
+  <div class="rodape"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>R. Joaquim Coelho Álamo, 57 · Agostinho Porto · São João de Meriti</div>
+</div>
+<script>
+  const f = new URLSearchParams(location.search).get('f') || 'feed';
+  const S = document.documentElement.style;
+  if (f === 'story') {
+    document.body.classList.add('story');
+    Object.entries({'--H':'1920px','--logo-top':'200px','--pill-top':'62px','--h1':'84px','--datas-top':'76px','--calw':'420px','--dia':'190px',
+                    '--msg-top':'84px','--cont-top':'64px'}).forEach(([k,v]) => S.setProperty(k, v));
+    document.getElementById('logo').style.width = '340px';
+    const r = document.querySelector('.rodape'); r.style.height = '230px'; r.style.alignItems = 'flex-start'; r.style.paddingTop = '48px';
+    document.getElementById('curva2').style.bottom = '230px';
+  }
+</script>
+</body>
+</html>
