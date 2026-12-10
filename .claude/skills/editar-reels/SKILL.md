@@ -68,6 +68,28 @@ Quando ele mandar fotos/vídeos curtos de um resultado (ex.: corte de cabelo) e 
   máx. 12 s, ~4 s de cada vídeo na ordem que ele mandar, sem legenda nem narração.
 - Exemplos: `reels/projetos/barbearia-corte/config.json`, `reels/projetos/rei-do-disfarce/config.json`.
 
+## Variante: fala andando na rua + antes e depois em cards de vidro (político)
+
+Quando ele mandar um vídeo bruto de alguém falando e andando, um ÁUDIO DE MICROFONE à parte
+e fotos de antes/depois (ex.: Yuri Teca, demandas atendidas pela prefeitura):
+- Sincronizar o áudio do microfone com o do vídeo por correlação cruzada do envelope e
+  conferir em 4 pontos (deriva < 5 ms). Usar só a voz do microfone; o áudio da câmera fica mudo.
+- Cortes pontuais: tirar só o início vazio e hesitações longas ("ééé"), com soco de zoom no corte.
+- Identificar antes/depois pela DATA das fotos (EXIF) e casar os pares pelo lugar (folha lado a lado).
+- Fotos em CARDS DE VIDRO 3D (perspectiva, `rotateY` ±24°, borda branca fina, `backdrop-filter`),
+  atrás dele (camada sob a máscara da pessoa): ANTES entram de lado enquanto ele cita as ruas;
+  depois cada par volta (de lado, de baixo ou saindo de trás da cabeça) e vira DEPOIS com uma
+  cortina de vidro + linha de luz + brilho, com som de brilho. Gancho: um par já no quadro 0 virando.
+- Palavras-chave só nas palavras fortes (sans 900 + cursiva Great Vibes), umas subindo de trás da
+  cabeça, outras na frente; ruas e nomes (prefeito, deputado) numa pílula de vidro que digita.
+- Legenda fina (Montserrat 300), palavra acende quando é falada, numa pílula translúcida.
+- Música de "jornada" bem baixa (~−31 LUFS sob a voz em −15), crédito CC BY na legenda do post.
+- Lições: palavra "atrás da cabeça" só funciona com zoom da câmera ≤ 1,03 naquele trecho e o texto
+  acima do topo da cabeça; evitar `backdrop-filter`/`filter: blur` em dezenas de elementos
+  (limite ~40, senão o render pode sair preto); `data-color-grading` no vídeo de máscara (webm com
+  alfa) mantém a transparência, então a cor da pessoa recortada bate com o fundo.
+- Projeto modelo: `videos-clientes/yuri-teca/demandas-atendidas-rua/` (build.py gera o index.html).
+
 ## Sempre usar as skills e referências do repositório (pedido dele)
 
 Antes de editar, ler na branch `main` as skills `hyperframes` (contrato + `references/types/vertical.md`,

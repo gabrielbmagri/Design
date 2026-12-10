@@ -1,0 +1,857 @@
+{
+ "words": [
+  {
+   "text": "Fala",
+   "start": 1.74,
+   "end": 2.38,
+   "p": 0.777
+  },
+  {
+   "text": "pessoal,",
+   "start": 2.38,
+   "end": 3.02,
+   "p": 0.851
+  },
+  {
+   "text": "há",
+   "start": 3.48,
+   "end": 3.66,
+   "p": 0.861
+  },
+  {
+   "text": "dois",
+   "start": 3.66,
+   "end": 3.86,
+   "p": 0.92
+  },
+  {
+   "text": "dias",
+   "start": 3.86,
+   "end": 4.18,
+   "p": 0.997
+  },
+  {
+   "text": "atrás",
+   "start": 4.18,
+   "end": 4.68,
+   "p": 0.975
+  },
+  {
+   "text": "nós",
+   "start": 4.68,
+   "end": 4.96,
+   "p": 0.815
+  },
+  {
+   "text": "estivemos",
+   "start": 4.96,
+   "end": 5.4,
+   "p": 0.956
+  },
+  {
+   "text": "aqui",
+   "start": 5.4,
+   "end": 5.6,
+   "p": 0.922
+  },
+  {
+   "text": "andando",
+   "start": 5.6,
+   "end": 5.88,
+   "p": 0.991
+  },
+  {
+   "text": "pelas",
+   "start": 5.88,
+   "end": 6.2,
+   "p": 0.995
+  },
+  {
+   "text": "ruas",
+   "start": 6.2,
+   "end": 6.34,
+   "p": 0.992
+  },
+  {
+   "text": "do",
+   "start": 6.34,
+   "end": 6.52,
+   "p": 0.987
+  },
+  {
+   "text": "Bairro",
+   "start": 6.52,
+   "end": 6.7,
+   "p": 0.738
+  },
+  {
+   "text": "da",
+   "start": 6.7,
+   "end": 6.92,
+   "p": 0.992
+  },
+  {
+   "text": "Luz",
+   "start": 6.92,
+   "end": 7.36,
+   "p": 0.988
+  },
+  {
+   "text": "colhendo",
+   "start": 7.36,
+   "end": 7.88,
+   "p": 0.779
+  },
+  {
+   "text": "algumas",
+   "start": 7.88,
+   "end": 8.2,
+   "p": 0.998
+  },
+  {
+   "text": "demandas",
+   "start": 8.2,
+   "end": 9.3,
+   "p": 0.995
+  },
+  {
+   "text": "e",
+   "start": 9.3,
+   "end": 10.94,
+   "p": 0.891
+  },
+  {
+   "text": "fizemos",
+   "start": 10.94,
+   "end": 11.42,
+   "p": 0.959
+  },
+  {
+   "text": "alguns",
+   "start": 11.42,
+   "end": 11.78,
+   "p": 0.993
+  },
+  {
+   "text": "pedidos",
+   "start": 11.78,
+   "end": 12.22,
+   "p": 0.994
+  },
+  {
+   "text": "aí",
+   "start": 12.22,
+   "end": 12.58,
+   "p": 0.715
+  },
+  {
+   "text": "como",
+   "start": 12.58,
+   "end": 13.26,
+   "p": 0.841
+  },
+  {
+   "text": "a",
+   "start": 13.26,
+   "end": 13.66,
+   "p": 0.986
+  },
+  {
+   "text": "retirada",
+   "start": 13.66,
+   "end": 14.02,
+   "p": 0.996
+  },
+  {
+   "text": "de",
+   "start": 14.02,
+   "end": 14.2,
+   "p": 0.993
+  },
+  {
+   "text": "Intúlio",
+   "start": 14.2,
+   "end": 14.48,
+   "p": 0.647
+  },
+  {
+   "text": "de",
+   "start": 14.48,
+   "end": 14.76,
+   "p": 0.891
+  },
+  {
+   "text": "algumas",
+   "start": 14.76,
+   "end": 15.06,
+   "p": 0.998
+  },
+  {
+   "text": "ruas",
+   "start": 15.06,
+   "end": 15.46,
+   "p": 0.995
+  },
+  {
+   "text": "como",
+   "start": 15.46,
+   "end": 15.78,
+   "p": 0.697
+  },
+  {
+   "text": "Carlos",
+   "start": 15.78,
+   "end": 16.22,
+   "p": 0.556
+  },
+  {
+   "text": "Chagas,",
+   "start": 16.22,
+   "end": 16.6,
+   "p": 0.915
+  },
+  {
+   "text": "Senador",
+   "start": 16.8,
+   "end": 17.04,
+   "p": 0.755
+  },
+  {
+   "text": "Pompeu,",
+   "start": 17.04,
+   "end": 17.92,
+   "p": 0.957
+  },
+  {
+   "text": "Afrânio",
+   "start": 18.24,
+   "end": 18.56,
+   "p": 0.92
+  },
+  {
+   "text": "Peixoto,",
+   "start": 18.56,
+   "end": 19.82,
+   "p": 0.994
+  },
+  {
+   "text": "Rua",
+   "start": 19.98,
+   "end": 20.18,
+   "p": 0.916
+  },
+  {
+   "text": "Pasteu,",
+   "start": 20.18,
+   "end": 20.7,
+   "p": 0.532
+  },
+  {
+   "text": "Dom",
+   "start": 20.78,
+   "end": 20.98,
+   "p": 0.801
+  },
+  {
+   "text": "Pedro",
+   "start": 20.98,
+   "end": 21.32,
+   "p": 0.998
+  },
+  {
+   "text": "II,",
+   "start": 21.32,
+   "end": 21.84,
+   "p": 0.956
+  },
+  {
+   "text": "então",
+   "start": 22.32,
+   "end": 22.58,
+   "p": 0.942
+  },
+  {
+   "text": "nós",
+   "start": 22.58,
+   "end": 22.92,
+   "p": 0.973
+  },
+  {
+   "text": "fizemos",
+   "start": 22.92,
+   "end": 23.3,
+   "p": 0.998
+  },
+  {
+   "text": "essas",
+   "start": 23.3,
+   "end": 23.56,
+   "p": 0.979
+  },
+  {
+   "text": "solicitações",
+   "start": 23.56,
+   "end": 24.34,
+   "p": 0.996
+  },
+  {
+   "text": "aí",
+   "start": 24.34,
+   "end": 24.56,
+   "p": 0.815
+  },
+  {
+   "text": "junto",
+   "start": 24.56,
+   "end": 24.76,
+   "p": 0.976
+  },
+  {
+   "text": "à",
+   "start": 24.76,
+   "end": 25.0,
+   "p": 0.835
+  },
+  {
+   "text": "Prefeitura",
+   "start": 25.0,
+   "end": 25.68,
+   "p": 0.826
+  },
+  {
+   "text": "e",
+   "start": 25.68,
+   "end": 26.0,
+   "p": 0.806
+  },
+  {
+   "text": "em",
+   "start": 26.0,
+   "end": 26.12,
+   "p": 0.868
+  },
+  {
+   "text": "menos",
+   "start": 26.12,
+   "end": 26.32,
+   "p": 0.995
+  },
+  {
+   "text": "de",
+   "start": 26.32,
+   "end": 26.6,
+   "p": 0.997
+  },
+  {
+   "text": "72",
+   "start": 26.6,
+   "end": 27.08,
+   "p": 0.989
+  },
+  {
+   "text": "horas",
+   "start": 27.08,
+   "end": 27.46,
+   "p": 0.937
+  },
+  {
+   "text": "o",
+   "start": 27.46,
+   "end": 27.66,
+   "p": 0.798
+  },
+  {
+   "text": "nosso",
+   "start": 27.66,
+   "end": 27.92,
+   "p": 0.999
+  },
+  {
+   "text": "pedido",
+   "start": 27.92,
+   "end": 28.24,
+   "p": 0.997
+  },
+  {
+   "text": "foi",
+   "start": 28.24,
+   "end": 28.52,
+   "p": 0.999
+  },
+  {
+   "text": "atendido",
+   "start": 28.52,
+   "end": 29.62,
+   "p": 0.998
+  },
+  {
+   "text": "e",
+   "start": 29.62,
+   "end": 30.24,
+   "p": 0.9
+  },
+  {
+   "text": "a",
+   "start": 30.24,
+   "end": 30.46,
+   "p": 0.995
+  },
+  {
+   "text": "Prefeitura",
+   "start": 30.46,
+   "end": 30.84,
+   "p": 0.782
+  },
+  {
+   "text": "esteve",
+   "start": 30.84,
+   "end": 31.24,
+   "p": 0.969
+  },
+  {
+   "text": "já",
+   "start": 31.24,
+   "end": 31.78,
+   "p": 0.96
+  },
+  {
+   "text": "nesses",
+   "start": 31.78,
+   "end": 32.12,
+   "p": 0.99
+  },
+  {
+   "text": "locais",
+   "start": 32.12,
+   "end": 32.68,
+   "p": 0.999
+  },
+  {
+   "text": "fazendo",
+   "start": 32.68,
+   "end": 33.0,
+   "p": 0.928
+  },
+  {
+   "text": "as",
+   "start": 33.0,
+   "end": 33.22,
+   "p": 0.779
+  },
+  {
+   "text": "retiradas",
+   "start": 33.22,
+   "end": 33.7,
+   "p": 0.909
+  },
+  {
+   "text": "dos",
+   "start": 33.7,
+   "end": 33.94,
+   "p": 0.863
+  },
+  {
+   "text": "Intúlios",
+   "start": 33.94,
+   "end": 34.62,
+   "p": 0.417
+  },
+  {
+   "text": "e",
+   "start": 34.62,
+   "end": 34.86,
+   "p": 0.777
+  },
+  {
+   "text": "eu",
+   "start": 34.86,
+   "end": 35.04,
+   "p": 0.997
+  },
+  {
+   "text": "quero",
+   "start": 35.04,
+   "end": 35.28,
+   "p": 0.997
+  },
+  {
+   "text": "aqui",
+   "start": 35.28,
+   "end": 35.8,
+   "p": 0.979
+  },
+  {
+   "text": "imensamente",
+   "start": 35.8,
+   "end": 36.42,
+   "p": 0.992
+  },
+  {
+   "text": "agradecer",
+   "start": 36.42,
+   "end": 36.96,
+   "p": 0.997
+  },
+  {
+   "text": "ao",
+   "start": 36.96,
+   "end": 37.1,
+   "p": 0.789
+  },
+  {
+   "text": "nosso",
+   "start": 37.1,
+   "end": 37.3,
+   "p": 0.988
+  },
+  {
+   "text": "prefeito",
+   "start": 37.3,
+   "end": 37.72,
+   "p": 0.816
+  },
+  {
+   "text": "Dudu",
+   "start": 37.72,
+   "end": 38.18,
+   "p": 0.926
+  },
+  {
+   "text": "Reina,",
+   "start": 38.18,
+   "end": 38.64,
+   "p": 0.905
+  },
+  {
+   "text": "ao",
+   "start": 38.94,
+   "end": 39.02,
+   "p": 0.99
+  },
+  {
+   "text": "nosso",
+   "start": 39.02,
+   "end": 39.2,
+   "p": 0.984
+  },
+  {
+   "text": "deputado",
+   "start": 39.2,
+   "end": 39.58,
+   "p": 0.968
+  },
+  {
+   "text": "estadual",
+   "start": 39.58,
+   "end": 39.96,
+   "p": 0.971
+  },
+  {
+   "text": "Filippinho",
+   "start": 39.96,
+   "end": 40.44,
+   "p": 0.662
+  },
+  {
+   "text": "Raves",
+   "start": 40.44,
+   "end": 40.92,
+   "p": 0.772
+  },
+  {
+   "text": "e",
+   "start": 40.92,
+   "end": 41.44,
+   "p": 0.882
+  },
+  {
+   "text": "a",
+   "start": 41.44,
+   "end": 41.64,
+   "p": 0.907
+  },
+  {
+   "text": "dois",
+   "start": 41.64,
+   "end": 41.86,
+   "p": 0.968
+  },
+  {
+   "text": "grandes",
+   "start": 41.86,
+   "end": 42.16,
+   "p": 0.989
+  },
+  {
+   "text": "amigos",
+   "start": 42.16,
+   "end": 42.74,
+   "p": 0.995
+  },
+  {
+   "text": "que",
+   "start": 42.74,
+   "end": 43.16,
+   "p": 0.893
+  },
+  {
+   "text": "é",
+   "start": 43.16,
+   "end": 43.26,
+   "p": 0.912
+  },
+  {
+   "text": "o",
+   "start": 43.26,
+   "end": 43.48,
+   "p": 0.995
+  },
+  {
+   "text": "João",
+   "start": 43.48,
+   "end": 43.76,
+   "p": 0.989
+  },
+  {
+   "text": "e",
+   "start": 43.76,
+   "end": 44.2,
+   "p": 0.996
+  },
+  {
+   "text": "o",
+   "start": 44.2,
+   "end": 44.42,
+   "p": 0.929
+  },
+  {
+   "text": "Gabriel",
+   "start": 44.42,
+   "end": 44.6,
+   "p": 0.998
+  },
+  {
+   "text": "que",
+   "start": 44.6,
+   "end": 44.86,
+   "p": 0.841
+  },
+  {
+   "text": "trabalham",
+   "start": 44.86,
+   "end": 45.3,
+   "p": 0.987
+  },
+  {
+   "text": "aí",
+   "start": 45.3,
+   "end": 45.5,
+   "p": 0.319
+  },
+  {
+   "text": "juntamente",
+   "start": 45.5,
+   "end": 45.92,
+   "p": 0.987
+  },
+  {
+   "text": "com",
+   "start": 45.92,
+   "end": 46.2,
+   "p": 0.994
+  },
+  {
+   "text": "o",
+   "start": 46.2,
+   "end": 46.44,
+   "p": 0.952
+  },
+  {
+   "text": "prefeito",
+   "start": 46.44,
+   "end": 46.74,
+   "p": 0.876
+  },
+  {
+   "text": "no",
+   "start": 46.74,
+   "end": 46.9,
+   "p": 0.973
+  },
+  {
+   "text": "gabinete",
+   "start": 46.9,
+   "end": 47.78,
+   "p": 0.986
+  },
+  {
+   "text": "que",
+   "start": 47.78,
+   "end": 48.02,
+   "p": 0.822
+  },
+  {
+   "text": "estão",
+   "start": 48.02,
+   "end": 48.18,
+   "p": 0.999
+  },
+  {
+   "text": "sempre",
+   "start": 48.18,
+   "end": 48.5,
+   "p": 0.999
+  },
+  {
+   "text": "nos",
+   "start": 48.5,
+   "end": 48.8,
+   "p": 0.994
+  },
+  {
+   "text": "ajudando",
+   "start": 48.8,
+   "end": 49.2,
+   "p": 0.999
+  },
+  {
+   "text": "aí",
+   "start": 49.2,
+   "end": 49.34,
+   "p": 0.895
+  },
+  {
+   "text": "com",
+   "start": 49.34,
+   "end": 49.54,
+   "p": 0.994
+  },
+  {
+   "text": "essas",
+   "start": 49.54,
+   "end": 49.76,
+   "p": 0.988
+  },
+  {
+   "text": "demandas",
+   "start": 49.76,
+   "end": 50.22,
+   "p": 0.997
+  },
+  {
+   "text": "e",
+   "start": 50.22,
+   "end": 50.6,
+   "p": 0.925
+  },
+  {
+   "text": "nos",
+   "start": 50.6,
+   "end": 50.82,
+   "p": 0.955
+  },
+  {
+   "text": "dando",
+   "start": 50.82,
+   "end": 50.98,
+   "p": 0.993
+  },
+  {
+   "text": "todo",
+   "start": 50.98,
+   "end": 51.22,
+   "p": 0.992
+  },
+  {
+   "text": "o",
+   "start": 51.22,
+   "end": 51.36,
+   "p": 0.425
+  },
+  {
+   "text": "suporte.",
+   "start": 51.36,
+   "end": 51.94,
+   "p": 0.998
+  },
+  {
+   "text": "Vamos",
+   "start": 52.1,
+   "end": 52.32,
+   "p": 0.94
+  },
+  {
+   "text": "para",
+   "start": 52.32,
+   "end": 52.62,
+   "p": 0.583
+  },
+  {
+   "text": "cima,",
+   "start": 52.62,
+   "end": 52.82,
+   "p": 0.997
+  },
+  {
+   "text": "vamos",
+   "start": 52.88,
+   "end": 53.1,
+   "p": 0.994
+  },
+  {
+   "text": "com",
+   "start": 53.1,
+   "end": 53.38,
+   "p": 0.99
+  },
+  {
+   "text": "tudo",
+   "start": 53.38,
+   "end": 53.72,
+   "p": 0.999
+  },
+  {
+   "text": "que",
+   "start": 53.72,
+   "end": 54.0,
+   "p": 0.65
+  },
+  {
+   "text": "ainda",
+   "start": 54.0,
+   "end": 54.18,
+   "p": 0.997
+  },
+  {
+   "text": "tem",
+   "start": 54.18,
+   "end": 54.32,
+   "p": 0.99
+  },
+  {
+   "text": "muito",
+   "start": 54.32,
+   "end": 54.58,
+   "p": 0.997
+  },
+  {
+   "text": "trabalho",
+   "start": 54.58,
+   "end": 54.86,
+   "p": 0.999
+  },
+  {
+   "text": "pela",
+   "start": 54.86,
+   "end": 55.16,
+   "p": 0.998
+  },
+  {
+   "text": "frente.",
+   "start": 55.16,
+   "end": 55.5,
+   "p": 0.999
+  }
+ ],
+ "duration": 57.0
+}

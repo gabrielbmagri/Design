@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: Montserrat; src: url("assets/fonts/Montserrat[wght].ttf"); font-weight: 100 900; }
+      @font-face { font-family: Playfair; src: url("assets/fonts/PlayfairDisplay-Italic[wght].ttf"); font-style: italic; font-weight: 400 900; }
+      @font-face { font-family: Vibes; src: url("assets/fonts/GreatVibes-Regular.ttf"); }
+      :root { --cream: #F7EEDF; --ink: #16130F; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      .layer { position: absolute; inset: 0; pointer-events: none; }
+      #cam { position: absolute; inset: 0; transform-origin: 52% 30%; }
+      .shot { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #topdim { background: linear-gradient(180deg, rgba(18,14,10,.55) 0%, rgba(18,14,10,.38) 16%, rgba(18,14,10,0) 34%); opacity: 0; }
+
+      /* ---------- cards de vidro 3D ---------- */
+      .card { position: absolute; width: 470px; height: 626px; border-radius: 38px; padding: 12px; opacity: 0;
+              background: rgba(255,255,255,.16); border: 1.5px solid rgba(255,255,255,.6);
+              backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+              box-shadow: 0 40px 90px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.7); }
+      .card .ph { position: absolute; left: 12px; top: 12px; width: 446px; height: 602px; border-radius: 28px; object-fit: cover; opacity: .95; }
+      .card .af { clip-path: inset(0 0 0 100%); }
+      .card .edge { position: absolute; top: 12px; height: 602px; left: 456px; width: 4px; border-radius: 4px; background: #fff;
+                    box-shadow: 0 0 24px 6px rgba(255,255,255,.85); opacity: 0; }
+      .card .sheen { position: absolute; inset: 0; border-radius: 38px; opacity: 0; mix-blend-mode: screen;
+                     background: linear-gradient(112deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.55) 47%, rgba(255,255,255,0) 62%); }
+      .lab { position: absolute; top: 32px; left: 32px; padding: 11px 22px 10px; border-radius: 999px;
+             font: 700 26px/1 Montserrat; letter-spacing: .22em; color: #fff;
+             background: rgba(16,14,12,.46); border: 1px solid rgba(255,255,255,.5); }
+      .lab.ld { background: rgba(255,255,255,.88); color: var(--ink); opacity: 0; }
+
+      /* leque final: tela curva com os "depois" */
+      .mini { position: absolute; top: 540px; width: 188px; height: 250px; border-radius: 24px; padding: 7px; opacity: 0;
+              background: rgba(255,255,255,.18); border: 1.2px solid rgba(255,255,255,.6);
+              backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+      .mini img { width: 100%; height: 100%; border-radius: 18px; object-fit: cover; }
+
+      /* ---------- palavras-chave ---------- */
+      .kw { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; visibility: hidden; }
+      .kl { white-space: nowrap; line-height: .95; }
+      .ch { display: inline-block; }
+      .sans { font-family: Montserrat; font-weight: 900; letter-spacing: -.035em; color: #fff; text-shadow: 0 10px 40px rgba(0,0,0,.35); }
+      .huge { line-height: .82; }
+      .script { font-family: Vibes; color: var(--cream); text-shadow: 0 6px 26px rgba(0,0,0,.45); line-height: 1.05; }
+      #rise { position: absolute; left: 0; right: 0; top: 112px; height: 430px; overflow: hidden; }
+      .kw-behind { top: 14px; }
+      .kw-front { top: 212px; }
+      .over { margin-top: -118px; transform: rotate(-5deg); }
+      .under { margin-top: -34px; }
+
+      /* ---------- pílula (ruas / nomes) ---------- */
+      .pill { position: absolute; top: 1092px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px;
+              padding: 14px 28px 14px 22px; border-radius: 999px; white-space: nowrap; opacity: 0;
+              background: rgba(18,16,14,.34); border: 1px solid rgba(255,255,255,.38);
+              backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+              box-shadow: 0 14px 40px rgba(0,0,0,.25); }
+      .pill .nm { font: 600 34px/1 Montserrat; color: #fff; letter-spacing: .01em; }
+      .pill .role { font: italic 500 30px/1 Playfair; color: var(--cream); opacity: .9; }
+      .pin { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 5px rgba(255,255,255,.25); }
+      .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cream); }
+
+      /* ---------- legenda fina / vidro ---------- */
+      .cap { position: absolute; left: 0; right: 0; top: 1184px; text-align: center; opacity: 0; }
+      .cap .cb { display: inline-block; padding: 12px 26px 13px; border-radius: 22px; white-space: nowrap;
+                 background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.07)); border: 1px solid rgba(255,255,255,.28);
+                 box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 30px rgba(0,0,0,.18); }
+      .cap .cb { background-color: rgba(30,26,22,.30); }
+      .cw { margin-right: .26em; } .cw:last-child { margin-right: 0; }
+      .cw { font: 300 44px/1.1 Montserrat; color: #fff; letter-spacing: .005em; opacity: .5; text-shadow: 0 2px 14px rgba(0,0,0,.35); }
+
+      #fade { background: #000; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="52.64" data-width="1080" data-height="1920" data-motion-blur="on">
+
+      <div id="cam">
+        <video id="va" data-color-grading="{&quot;preset&quot;:&quot;warm-daylight&quot;,&quot;intensity&quot;:0.7,&quot;adjust&quot;:{&quot;exposure&quot;:0.03,&quot;contrast&quot;:0.1,&quot;highlights&quot;:-0.14,&quot;shadows&quot;:0.08,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.1,&quot;tint&quot;:0,&quot;vibrance&quot;:0.16,&quot;saturation&quot;:0.02},&quot;details&quot;:{&quot;vignette&quot;:0.1,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0.06,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" class="clip shot grade" src="assets/rua.mp4" muted data-volume="0" data-start="0" data-duration="7.62" data-media-start="0" data-track-index="1"></video>
+        <video id="vb" data-color-grading="{&quot;preset&quot;:&quot;warm-daylight&quot;,&quot;intensity&quot;:0.7,&quot;adjust&quot;:{&quot;exposure&quot;:0.03,&quot;contrast&quot;:0.1,&quot;highlights&quot;:-0.14,&quot;shadows&quot;:0.08,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.1,&quot;tint&quot;:0,&quot;vibrance&quot;:0.16,&quot;saturation&quot;:0.02},&quot;details&quot;:{&quot;vignette&quot;:0.1,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0.06,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" class="clip shot grade" src="assets/rua.mp4" muted data-volume="0" data-start="7.62" data-duration="45.02" data-media-start="9.38" data-track-index="1"></video>
+
+        <div id="behind" class="clip layer" data-start="0" data-duration="52.64" data-track-index="2" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-overlap>
+          <div id="topdim" class="layer"></div>
+          <div id="stage" class="layer">
+<div id="hc" class="card" style="left:58px;top:430px"><img class="ph bf" src="assets/fotos/p1a.jpg"><img class="ph af" src="assets/fotos/p1d.jpg"><div class="edge"></div><div class="lab ld">DEPOIS</div><div class="sheen"></div><div class="lab la">ANTES</div></div>
+<div id="b1" class="card" style="left:58px;top:430px"><img class="ph bf" src="assets/fotos/p1a.jpg"><div class="sheen"></div><div class="lab la">ANTES</div></div>
+<div id="b2" class="card" style="left:552px;top:430px"><img class="ph bf" src="assets/fotos/p2a.jpg"><div class="sheen"></div><div class="lab la">ANTES</div></div>
+<div id="b3" class="card" style="left:58px;top:430px"><img class="ph bf" src="assets/fotos/p3a.jpg"><div class="sheen"></div><div class="lab la">ANTES</div></div>
+<div id="b4" class="card" style="left:552px;top:430px"><img class="ph bf" src="assets/fotos/p4a.jpg"><div class="sheen"></div><div class="lab la">ANTES</div></div>
+<div id="b5" class="card" style="left:58px;top:430px"><img class="ph bf" src="assets/fotos/p5a.jpg"><div class="sheen"></div><div class="lab la">ANTES</div></div>
+<div id="b6" class="card" style="left:552px;top:430px"><img class="ph bf" src="assets/fotos/p6a.jpg"><div class="sheen"></div><div class="lab la">ANTES</div></div>
+<div id="r1" class="card" style="left:552px;top:430px"><img class="ph bf" src="assets/fotos/p1a.jpg"><img class="ph af" src="assets/fotos/p1d.jpg"><div class="edge"></div><div class="lab ld">DEPOIS</div><div class="sheen"></div><div class="lab la">ANTES</div></div>
+<div id="r2" class="card" style="left:58px;top:430px"><img class="ph bf" src="assets/fotos/p2a.jpg"><img class="ph af" src="assets/fotos/p2d.jpg"><div class="edge"></div><div class="lab ld">DEPOIS</div><div class="sheen"></div><div class="lab la">ANTES</div></div>
+<div id="r3" class="card" style="left:552px;top:430px"><img class="ph bf" src="assets/fotos/p3a.jpg"><img class="ph af" src="assets/fotos/p3d.jpg"><div class="edge"></div><div class="lab ld">DEPOIS</div><div class="sheen"></div><div class="lab la">ANTES</div></div>
+<div id="r4" class="card" style="left:58px;top:430px"><img class="ph bf" src="assets/fotos/p4a.jpg"><img class="ph af" src="assets/fotos/p4d.jpg"><div class="edge"></div><div class="lab ld">DEPOIS</div><div class="sheen"></div><div class="lab la">ANTES</div></div>
+<div id="r5" class="card" style="left:552px;top:430px"><img class="ph bf" src="assets/fotos/p5a.jpg"><img class="ph af" src="assets/fotos/p5d.jpg"><div class="edge"></div><div class="lab ld">DEPOIS</div><div class="sheen"></div><div class="lab la">ANTES</div></div>
+<div id="r6" class="card" style="left:58px;top:430px"><img class="ph bf" src="assets/fotos/p6a.jpg"><img class="ph af" src="assets/fotos/p6d.jpg"><div class="edge"></div><div class="lab ld">DEPOIS</div><div class="sheen"></div><div class="lab la">ANTES</div></div>
+<div class="mini" id="m1"><img src="assets/fotos/p1d.jpg"></div><div class="mini" id="m2"><img src="assets/fotos/p2d.jpg"></div><div class="mini" id="m3"><img src="assets/fotos/p3d.jpg"></div><div class="mini" id="m4"><img src="assets/fotos/p4d.jpg"></div><div class="mini" id="m5"><img src="assets/fotos/p5d.jpg"></div><div class="mini" id="m6"><img src="assets/fotos/p6d.jpg"></div>
+          </div>
+          <div id="rise">
+<div id="k1" class="kw kw-behind" data-layout-allow-overlap><div class="kl sans" style="font-size:132px"><span class="ch">B</span><span class="ch">A</span><span class="ch">I</span><span class="ch">R</span><span class="ch">R</span><span class="ch">O</span></div><div class="kl script under" style="font-size:124px"><span class="ch">d</span><span class="ch">a</span><span class="ch">&nbsp;</span><span class="ch">L</span><span class="ch">u</span><span class="ch">z</span></div></div>
+<div id="k3" class="kw kw-behind" data-layout-allow-overlap><div class="kl huge" style="margin-top:26px"><span class="script" style="font-size:86px;margin-right:16px"><span class="ch">e</span><span class="ch">m</span><span class="ch">&nbsp;</span><span class="ch">m</span><span class="ch">e</span><span class="ch">n</span><span class="ch">o</span><span class="ch">s</span><span class="ch">&nbsp;</span><span class="ch">d</span><span class="ch">e</span></span><span class="sans" style="font-size:206px"><span class="ch">7</span><span class="ch">2</span></span><span class="script" style="font-size:124px;margin-left:14px"><span class="ch">h</span><span class="ch">o</span><span class="ch">r</span><span class="ch">a</span><span class="ch">s</span></span></div></div>
+<div id="k6" class="kw kw-behind" data-layout-allow-overlap><div class="kl script" style="font-size:84px"><span class="ch">m</span><span class="ch">u</span><span class="ch">i</span><span class="ch">t</span><span class="ch">o</span></div><div class="kl sans" style="font-size:132px"><span class="ch">T</span><span class="ch">R</span><span class="ch">A</span><span class="ch">B</span><span class="ch">A</span><span class="ch">L</span><span class="ch">H</span><span class="ch">O</span></div></div>
+          </div>
+        </div>
+
+        <video id="ma" data-color-grading="{&quot;preset&quot;:&quot;warm-daylight&quot;,&quot;intensity&quot;:0.7,&quot;adjust&quot;:{&quot;exposure&quot;:0.03,&quot;contrast&quot;:0.1,&quot;highlights&quot;:-0.14,&quot;shadows&quot;:0.08,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.1,&quot;tint&quot;:0,&quot;vibrance&quot;:0.16,&quot;saturation&quot;:0.02},&quot;details&quot;:{&quot;vignette&quot;:0.1,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0.06,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" class="clip shot grade" src="assets/rua_matte.webm" muted data-volume="0" data-start="0" data-duration="7.62" data-media-start="0" data-track-index="3"></video>
+        <video id="mb" data-color-grading="{&quot;preset&quot;:&quot;warm-daylight&quot;,&quot;intensity&quot;:0.7,&quot;adjust&quot;:{&quot;exposure&quot;:0.03,&quot;contrast&quot;:0.1,&quot;highlights&quot;:-0.14,&quot;shadows&quot;:0.08,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.1,&quot;tint&quot;:0,&quot;vibrance&quot;:0.16,&quot;saturation&quot;:0.02},&quot;details&quot;:{&quot;vignette&quot;:0.1,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0.06,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" class="clip shot grade" src="assets/rua_matte.webm" muted data-volume="0" data-start="7.62" data-duration="45.02" data-media-start="9.38" data-track-index="3"></video>
+      </div>
+
+      <div id="front" class="clip layer" data-start="0" data-duration="52.64" data-track-index="4" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-overlap>
+<div id="k2" class="kw kw-front" data-layout-allow-overlap><div class="kl script" style="font-size:84px"><span class="ch">r</span><span class="ch">e</span><span class="ch">t</span><span class="ch">i</span><span class="ch">r</span><span class="ch">a</span><span class="ch">d</span><span class="ch">a</span><span class="ch">&nbsp;</span><span class="ch">d</span><span class="ch">e</span></div><div class="kl sans" style="font-size:118px"><span class="ch">E</span><span class="ch">N</span><span class="ch">T</span><span class="ch">U</span><span class="ch">L</span><span class="ch">H</span><span class="ch">O</span></div></div>
+<div id="k4" class="kw kw-front" data-layout-allow-overlap><div class="kl script" style="font-size:112px"><span class="ch">p</span><span class="ch">e</span><span class="ch">d</span><span class="ch">i</span><span class="ch">d</span><span class="ch">o</span></div><div class="kl sans" style="font-size:118px"><span class="ch">A</span><span class="ch">T</span><span class="ch">E</span><span class="ch">N</span><span class="ch">D</span><span class="ch">I</span><span class="ch">D</span><span class="ch">O</span></div></div>
+<div id="k5" class="kw kw-front" data-layout-allow-overlap><div class="kl sans" style="font-size:118px"><span class="ch">D</span><span class="ch">E</span><span class="ch">M</span><span class="ch">A</span><span class="ch">N</span><span class="ch">D</span><span class="ch">A</span><span class="ch">S</span></div><div class="kl script under" style="font-size:108px"><span class="ch">a</span><span class="ch">t</span><span class="ch">e</span><span class="ch">n</span><span class="ch">d</span><span class="ch">i</span><span class="ch">d</span><span class="ch">a</span><span class="ch">s</span></div></div>
+<div id="p0" class="pill"><span class="pin"></span><span class="nm"><span class="ch">R</span><span class="ch">u</span><span class="ch">a</span><span class="ch">&nbsp;</span><span class="ch">C</span><span class="ch">a</span><span class="ch">r</span><span class="ch">l</span><span class="ch">o</span><span class="ch">s</span><span class="ch">&nbsp;</span><span class="ch">C</span><span class="ch">h</span><span class="ch">a</span><span class="ch">g</span><span class="ch">a</span><span class="ch">s</span></span></div>
+<div id="p1" class="pill"><span class="pin"></span><span class="nm"><span class="ch">R</span><span class="ch">u</span><span class="ch">a</span><span class="ch">&nbsp;</span><span class="ch">S</span><span class="ch">e</span><span class="ch">n</span><span class="ch">a</span><span class="ch">d</span><span class="ch">o</span><span class="ch">r</span><span class="ch">&nbsp;</span><span class="ch">P</span><span class="ch">o</span><span class="ch">m</span><span class="ch">p</span><span class="ch">e</span><span class="ch">u</span></span></div>
+<div id="p2" class="pill"><span class="pin"></span><span class="nm"><span class="ch">R</span><span class="ch">u</span><span class="ch">a</span><span class="ch">&nbsp;</span><span class="ch">A</span><span class="ch">f</span><span class="ch">r</span><span class="ch">â</span><span class="ch">n</span><span class="ch">i</span><span class="ch">o</span><span class="ch">&nbsp;</span><span class="ch">P</span><span class="ch">e</span><span class="ch">i</span><span class="ch">x</span><span class="ch">o</span><span class="ch">t</span><span class="ch">o</span></span></div>
+<div id="p3" class="pill"><span class="pin"></span><span class="nm"><span class="ch">R</span><span class="ch">u</span><span class="ch">a</span><span class="ch">&nbsp;</span><span class="ch">P</span><span class="ch">a</span><span class="ch">s</span><span class="ch">t</span><span class="ch">e</span><span class="ch">u</span><span class="ch">r</span></span></div>
+<div id="p4" class="pill"><span class="pin"></span><span class="nm"><span class="ch">R</span><span class="ch">u</span><span class="ch">a</span><span class="ch">&nbsp;</span><span class="ch">D</span><span class="ch">o</span><span class="ch">m</span><span class="ch">&nbsp;</span><span class="ch">P</span><span class="ch">e</span><span class="ch">d</span><span class="ch">r</span><span class="ch">o</span><span class="ch">&nbsp;</span><span class="ch">I</span><span class="ch">I</span></span></div>
+<div id="p5" class="pill"><span class="dot"></span><span class="nm"><span class="ch">D</span><span class="ch">u</span><span class="ch">d</span><span class="ch">u</span><span class="ch">&nbsp;</span><span class="ch">R</span><span class="ch">e</span><span class="ch">i</span><span class="ch">n</span><span class="ch">a</span></span><span class="role">prefeito</span></div>
+<div id="p6" class="pill"><span class="dot"></span><span class="nm"><span class="ch">F</span><span class="ch">e</span><span class="ch">l</span><span class="ch">i</span><span class="ch">p</span><span class="ch">i</span><span class="ch">n</span><span class="ch">h</span><span class="ch">o</span><span class="ch">&nbsp;</span><span class="ch">R</span><span class="ch">a</span><span class="ch">v</span><span class="ch">i</span><span class="ch">s</span></span><span class="role">deputado estadual</span></div>
+<div id="p7" class="pill"><span class="dot"></span><span class="nm"><span class="ch">J</span><span class="ch">o</span><span class="ch">ã</span><span class="ch">o</span><span class="ch">&nbsp;</span><span class="ch">&amp;</span><span class="ch">&nbsp;</span><span class="ch">G</span><span class="ch">a</span><span class="ch">b</span><span class="ch">r</span><span class="ch">i</span><span class="ch">e</span><span class="ch">l</span></span><span class="role">gabinete do prefeito</span></div>
+<div class="cap" id="c0" data-s="0.24" data-e="0.88"><span class="cb"><span class="cw" data-s="0.24">Fala,</span></span></div>
+<div class="cap" id="c1" data-s="0.88" data-e="1.98"><span class="cb"><span class="cw" data-s="0.88">pessoal,</span></span></div>
+<div class="cap" id="c2" data-s="1.98" data-e="3.18"><span class="cb"><span class="cw" data-s="1.98">há</span> <span class="cw" data-s="2.16">dois</span> <span class="cw" data-s="2.36">dias</span> <span class="cw" data-s="2.68">atrás</span></span></div>
+<div class="cap" id="c3" data-s="3.18" data-e="4.38"><span class="cb"><span class="cw" data-s="3.18">nós</span> <span class="cw" data-s="3.46">estivemos</span> <span class="cw" data-s="3.9">aqui</span> <span class="cw" data-s="4.1">andando</span></span></div>
+<div class="cap" id="c4" data-s="4.38" data-e="5.86"><span class="cb"><span class="cw" data-s="4.38">pelas</span> <span class="cw" data-s="4.7">ruas</span> <span class="cw" data-s="4.84">do</span> <span class="cw" data-s="5.02">Bairro</span> <span class="cw" data-s="5.2">da</span> <span class="cw" data-s="5.42">Luz</span></span></div>
+<div class="cap" id="c5" data-s="5.86" data-e="7.68"><span class="cb"><span class="cw" data-s="5.86">colhendo</span> <span class="cw" data-s="6.38">algumas</span> <span class="cw" data-s="6.7">demandas,</span></span></div>
+<div class="cap" id="c6" data-s="7.68" data-e="8.96"><span class="cb"><span class="cw" data-s="7.68">fizemos</span> <span class="cw" data-s="8.16">alguns</span> <span class="cw" data-s="8.52">pedidos</span></span></div>
+<div class="cap" id="c7" data-s="8.96" data-e="10.76"><span class="cb"><span class="cw" data-s="8.96">aí</span> <span class="cw" data-s="9.32">como</span> <span class="cw" data-s="10.0">a</span> <span class="cw" data-s="10.4">retirada</span></span></div>
+<div class="cap" id="c8" data-s="10.76" data-e="11.8"><span class="cb"><span class="cw" data-s="10.76">de</span> <span class="cw" data-s="10.94">entulho</span> <span class="cw" data-s="11.22">de</span> <span class="cw" data-s="11.5">algumas</span></span></div>
+<div class="cap" id="c9" data-s="11.8" data-e="13.54"><span class="cb"><span class="cw" data-s="11.8">ruas</span> <span class="cw" data-s="12.2">como</span> <span class="cw" data-s="12.52">Carlos</span> <span class="cw" data-s="12.96">Chagas,</span></span></div>
+<div class="cap" id="c10" data-s="13.54" data-e="14.98"><span class="cb"><span class="cw" data-s="13.54">Senador</span> <span class="cw" data-s="13.78">Pompeu,</span></span></div>
+<div class="cap" id="c11" data-s="14.98" data-e="16.72"><span class="cb"><span class="cw" data-s="14.98">Afrânio</span> <span class="cw" data-s="15.3">Peixoto,</span></span></div>
+<div class="cap" id="c12" data-s="16.72" data-e="17.52"><span class="cb"><span class="cw" data-s="16.72">Rua</span> <span class="cw" data-s="16.92">Pasteur,</span></span></div>
+<div class="cap" id="c13" data-s="17.52" data-e="19.06"><span class="cb"><span class="cw" data-s="17.52">Dom</span> <span class="cw" data-s="17.72">Pedro</span> <span class="cw" data-s="18.06">II,</span></span></div>
+<div class="cap" id="c14" data-s="19.06" data-e="20.3"><span class="cb"><span class="cw" data-s="19.06">então</span> <span class="cw" data-s="19.32">nós</span> <span class="cw" data-s="19.66">fizemos</span> <span class="cw" data-s="20.04">essas</span></span></div>
+<div class="cap" id="c15" data-s="20.3" data-e="21.5"><span class="cb"><span class="cw" data-s="20.3">solicitações</span> <span class="cw" data-s="21.08">aí</span> <span class="cw" data-s="21.3">junto</span></span></div>
+<div class="cap" id="c16" data-s="21.5" data-e="22.42"><span class="cb"><span class="cw" data-s="21.5">à</span> <span class="cw" data-s="21.74">Prefeitura</span></span></div>
+<div class="cap" id="c17" data-s="22.42" data-e="24.2"><span class="cb"><span class="cw" data-s="22.42">e</span> <span class="cw" data-s="22.74">em</span> <span class="cw" data-s="22.86">menos</span> <span class="cw" data-s="23.06">de</span> <span class="cw" data-s="23.34">72</span> <span class="cw" data-s="23.82">horas</span></span></div>
+<div class="cap" id="c18" data-s="24.2" data-e="25.26"><span class="cb"><span class="cw" data-s="24.2">o</span> <span class="cw" data-s="24.4">nosso</span> <span class="cw" data-s="24.66">pedido</span> <span class="cw" data-s="24.98">foi</span></span></div>
+<div class="cap" id="c19" data-s="25.26" data-e="27.58"><span class="cb"><span class="cw" data-s="25.26">atendido</span> <span class="cw" data-s="26.36">e</span> <span class="cw" data-s="26.98">a</span> <span class="cw" data-s="27.2">Prefeitura</span></span></div>
+<div class="cap" id="c20" data-s="27.58" data-e="29.42"><span class="cb"><span class="cw" data-s="27.58">esteve</span> <span class="cw" data-s="27.98">já</span> <span class="cw" data-s="28.52">nesses</span> <span class="cw" data-s="28.86">locais</span></span></div>
+<div class="cap" id="c21" data-s="29.42" data-e="30.68"><span class="cb"><span class="cw" data-s="29.42">fazendo</span> <span class="cw" data-s="29.74">as</span> <span class="cw" data-s="29.96">retiradas</span> <span class="cw" data-s="30.44">dos</span></span></div>
+<div class="cap" id="c22" data-s="30.68" data-e="32.02"><span class="cb"><span class="cw" data-s="30.68">entulhos</span> <span class="cw" data-s="31.36">e</span> <span class="cw" data-s="31.6">eu</span> <span class="cw" data-s="31.78">quero</span></span></div>
+<div class="cap" id="c23" data-s="32.02" data-e="33.7"><span class="cb"><span class="cw" data-s="32.02">aqui</span> <span class="cw" data-s="32.54">imensamente</span> <span class="cw" data-s="33.16">agradecer</span></span></div>
+<div class="cap" id="c24" data-s="33.7" data-e="35.68"><span class="cb"><span class="cw" data-s="33.7">ao</span> <span class="cw" data-s="33.84">nosso</span> <span class="cw" data-s="34.04">prefeito</span> <span class="cw" data-s="34.46">Dudu</span> <span class="cw" data-s="34.92">Reina,</span></span></div>
+<div class="cap" id="c25" data-s="35.68" data-e="36.7"><span class="cb"><span class="cw" data-s="35.68">ao</span> <span class="cw" data-s="35.76">nosso</span> <span class="cw" data-s="35.94">deputado</span> <span class="cw" data-s="36.32">estadual</span></span></div>
+<div class="cap" id="c26" data-s="36.7" data-e="37.66"><span class="cb"><span class="cw" data-s="36.7">Felipinho</span> <span class="cw" data-s="37.18">Ravis</span></span></div>
+<div class="cap" id="c27" data-s="37.66" data-e="38.9"><span class="cb"><span class="cw" data-s="37.66">e</span> <span class="cw" data-s="38.18">a</span> <span class="cw" data-s="38.38">dois</span> <span class="cw" data-s="38.6">grandes</span></span></div>
+<div class="cap" id="c28" data-s="38.9" data-e="40.22"><span class="cb"><span class="cw" data-s="38.9">amigos</span> <span class="cw" data-s="39.48">que</span> <span class="cw" data-s="39.9">é</span> <span class="cw" data-s="40.0">o</span></span></div>
+<div class="cap" id="c29" data-s="40.22" data-e="41.34"><span class="cb"><span class="cw" data-s="40.22">João</span> <span class="cw" data-s="40.5">e</span> <span class="cw" data-s="40.94">o</span> <span class="cw" data-s="41.16">Gabriel</span></span></div>
+<div class="cap" id="c30" data-s="41.34" data-e="42.66"><span class="cb"><span class="cw" data-s="41.34">que</span> <span class="cw" data-s="41.6">trabalham</span> <span class="cw" data-s="42.04">aí</span> <span class="cw" data-s="42.24">juntamente</span></span></div>
+<div class="cap" id="c31" data-s="42.66" data-e="43.64"><span class="cb"><span class="cw" data-s="42.66">com</span> <span class="cw" data-s="42.94">o</span> <span class="cw" data-s="43.18">prefeito</span> <span class="cw" data-s="43.48">no</span></span></div>
+<div class="cap" id="c32" data-s="43.64" data-e="45.24"><span class="cb"><span class="cw" data-s="43.64">gabinete</span> <span class="cw" data-s="44.52">que</span> <span class="cw" data-s="44.76">estão</span> <span class="cw" data-s="44.92">sempre</span></span></div>
+<div class="cap" id="c33" data-s="45.24" data-e="46.28"><span class="cb"><span class="cw" data-s="45.24">nos</span> <span class="cw" data-s="45.54">ajudando</span> <span class="cw" data-s="45.94">aí</span> <span class="cw" data-s="46.08">com</span></span></div>
+<div class="cap" id="c34" data-s="46.28" data-e="46.96"><span class="cb"><span class="cw" data-s="46.28">essas</span> <span class="cw" data-s="46.5">demandas</span></span></div>
+<div class="cap" id="c35" data-s="46.96" data-e="47.96"><span class="cb"><span class="cw" data-s="46.96">e</span> <span class="cw" data-s="47.34">nos</span> <span class="cw" data-s="47.56">dando</span> <span class="cw" data-s="47.72">todo</span></span></div>
+<div class="cap" id="c36" data-s="47.96" data-e="48.84"><span class="cb"><span class="cw" data-s="47.96">o</span> <span class="cw" data-s="48.1">suporte.</span></span></div>
+<div class="cap" id="c37" data-s="48.84" data-e="49.62"><span class="cb"><span class="cw" data-s="48.84">Vamos</span> <span class="cw" data-s="49.06">para</span> <span class="cw" data-s="49.36">cima,</span></span></div>
+<div class="cap" id="c38" data-s="49.62" data-e="50.74"><span class="cb"><span class="cw" data-s="49.62">vamos</span> <span class="cw" data-s="49.84">com</span> <span class="cw" data-s="50.12">tudo</span> <span class="cw" data-s="50.46">que</span></span></div>
+<div class="cap" id="c39" data-s="50.74" data-e="51.6"><span class="cb"><span class="cw" data-s="50.74">ainda</span> <span class="cw" data-s="50.92">tem</span> <span class="cw" data-s="51.06">muito</span> <span class="cw" data-s="51.32">trabalho</span></span></div>
+<div class="cap" id="c40" data-s="51.6" data-e="52.14"><span class="cb"><span class="cw" data-s="51.6">pela</span> <span class="cw" data-s="51.9">frente.</span></span></div>
+        <div id="fade" class="layer"></div>
+      </div>
+
+      <audio id="voz" src="assets/voz.wav" data-start="0" data-duration="52.64" data-volume="1"></audio>
+      <audio id="mus" src="assets/musica.wav" data-start="0" data-duration="52.64" data-volume="1"></audio>
+      <audio id="sfx" src="assets/sfx/sfx.wav" data-start="0" data-duration="52.64" data-volume="1"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true, defaults: { immediateRender: false } });
+      const q = (s) => document.querySelector(s), qa = (s) => document.querySelectorAll(s);
+      gsap.set(".card, .mini", { transformPerspective: 1500 });
+
+      // poses base dos cards
+      gsap.set(".card", { rotationY: (i, el) => (parseFloat(el.style.left) < 300 ? 24 : -24) });
+
+      function dim(a, b) {
+        tl.to("#topdim", { opacity: 1, duration: 0.3, ease: "sine.out" }, a - 0.05);
+        tl.to("#topdim", { opacity: 0, duration: 0.35, ease: "sine.in" }, b - 0.2);
+      }
+
+      function kw(sel, a, b, layer) {
+        const el = q(sel), rows = el.querySelectorAll(".kl");
+        tl.set(el, { autoAlpha: 1 }, a);
+        let t = a + (layer === "front" ? 0.05 : 0.12);
+        rows.forEach((r, j) => {
+          const ch = r.querySelectorAll(".ch"), huge = r.classList.contains("huge");
+          if (layer === "behind") tl.fromTo(r, { y: 420 }, { y: 0, duration: 0.8, ease: "expo.out" }, a + j * 0.13);
+          tl.fromTo(ch, { opacity: 0, yPercent: layer === "front" ? 80 : 25 },
+                        { opacity: 1, yPercent: 0, duration: 0.34, ease: "power3.out", stagger: huge ? 0.05 : 0.035 }, t);
+          t += 0.12 + ch.length * 0.035;
+        });
+        if (b < 52.64 - 0.05) tl.to(el, { y: -46, opacity: 0, filter: "blur(12px)", duration: 0.3, ease: "power2.in" }, b - 0.3);
+      }
+
+      function pill(sel, a, b, first, last) {
+        const el = q(sel);
+        tl.fromTo(el, { opacity: 0, y: first ? 26 : 10, scale: first ? 0.86 : 0.97 },
+                      { opacity: 1, y: 0, scale: 1, duration: first ? 0.42 : 0.22, ease: first ? "back.out(1.6)" : "power2.out" }, a);
+        tl.fromTo(el.querySelectorAll(".nm .ch"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.2, stagger: 0.028, ease: "power2.out" }, a + 0.08);
+        if (el.querySelector(".role")) tl.fromTo(el.querySelector(".role"), { opacity: 0, x: -10 }, { opacity: .9, x: 0, duration: 0.35 }, a + 0.45);
+        tl.to(el, { opacity: 0, y: last ? 16 : -8, duration: last ? 0.3 : 0.16, ease: "power2.in" }, b - (last ? 0.3 : 0.16));
+      }
+
+      function wipe(sel, t) {
+        tl.fromTo(sel + " .af", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.62, ease: "power2.inOut" }, t);
+        tl.fromTo(sel + " .edge", { x: 0, opacity: 1 }, { x: -446, duration: 0.62, ease: "power2.inOut" }, t);
+        tl.to(sel + " .edge", { opacity: 0, duration: 0.18 }, t + 0.6);
+        tl.to(sel + " .la", { opacity: 0, y: -10, duration: 0.2 }, t + 0.35);
+        tl.fromTo(sel + " .ld", { opacity: 0, y: 10, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, t + 0.5);
+        tl.fromTo(sel + " .sheen", { opacity: 0, backgroundPosition: "-480px 0" }, { opacity: 1, backgroundPosition: "520px 0", duration: 0.7, ease: "sine.inOut" }, t + 0.45);
+        tl.to(sel + " .sheen", { opacity: 0, duration: 0.2 }, t + 1.15);
+      }
+
+      // GANCHO: o card já está no quadro 0 (antes) e vira "depois"
+      function hook() {
+        gsap.set("#hc", { opacity: 1, rotationY: 24 });
+        tl.fromTo("#hc", { rotationY: 26, y: 0 }, { rotationY: 16, y: -14, duration: 1.7, ease: "sine.inOut", immediateRender: true }, 0);
+        wipe("#hc", 0.55);
+        tl.to("#hc", { x: 300, y: -160, z: -900, rotationY: -8, opacity: 0, duration: 0.45, ease: "power2.in" }, 1.72);
+      }
+
+      // ANTES: cards entram de lado, alternando, enquanto ele cita as ruas
+      function before(sel, t, ry, i) {
+        const s = ry > 0 ? -1 : 1;
+        tl.fromTo(sel, { x: s * 620, rotationY: ry * 2.8, z: -150, opacity: 0 },
+                       { x: 0, rotationY: ry, z: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, t);
+        if (i <= 4) {
+          tl.to(sel, { z: -320, x: -s * 70, opacity: 0, filter: "blur(6px)", duration: 0.5, ease: "power2.in" }, t + 2.0);
+        } else {
+          tl.to(sel, { x: -s * 300, y: -120, z: -1100, opacity: 0, duration: 0.5, ease: "power2.in" }, 18.85);
+        }
+      }
+
+      // DEPOIS: cada par entra de um jeito e "vira" com a cortina de vidro
+      function reveal(sel, t, ry, kind) {
+        const el = q(sel), left = parseFloat(el.style.left), cx = 540 - (left + 235);
+        const from = kind === "side" ? { x: (ry > 0 ? -1 : 1) * 640, rotationY: ry * 2.8, opacity: 0 }
+                   : kind === "bottom" ? { y: 980, rotationX: 38, opacity: 1 }
+                   : { x: cx, y: -60, scale: 0.32, z: -520, rotationY: 0, opacity: 0 };
+        tl.fromTo(sel, Object.assign({ x: 0, y: 0, z: 0, scale: 1, rotationX: 0, rotationY: ry }, from),
+                       { x: 0, y: 0, z: 0, scale: 1, rotationX: 0, rotationY: ry, opacity: 1, duration: 0.62, ease: "expo.out" }, t);
+        tl.to(sel, { rotationY: ry * 0.72, y: -12, duration: 2.1, ease: "sine.inOut" }, t + 0.62);
+        wipe(sel, t + 1.0);
+        tl.to(sel, { z: -720, y: -70, rotationY: -ry * 0.3, opacity: 0, duration: 0.34, ease: "power2.in" }, t + 2.76);
+      }
+
+      // leque final: os 6 "depois" sobem atrás dele numa tela curva
+      function fan(a, b) {
+        qa(".mini").forEach((m, i) => {
+          const x = 16 + i * 176, ry = (2.5 - i) * 13;
+          gsap.set(m, { left: x });
+          tl.fromTo(m, { y: 760, rotationY: ry, rotationX: 30, opacity: 1 },
+                       { y: 0, rotationX: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, a + i * 0.09);
+          tl.to(m, { y: -24, duration: (b - 0.42 + i * 0.03) - (a + 0.8 + i * 0.09), ease: "sine.inOut" }, a + 0.8 + i * 0.09);
+          tl.to(m, { y: -260, z: -600, opacity: 0, duration: 0.4, ease: "power2.in" }, b - 0.42 + i * 0.03);
+        });
+      }
+
+      // câmera: soco no jump cut e nas 72 horas; empurrões lentos no resto
+      function cam(D) {
+        tl.fromTo("#cam", { scale: 1.07 }, { scale: 1.0, duration: 7.62, ease: "sine.out", immediateRender: true }, 0);
+        tl.fromTo("#cam", { scale: 1.12 }, { scale: 1.05, duration: 0.5, ease: "expo.out" }, 7.62);
+        tl.to("#cam", { scale: 1.08, duration: 21.6 - 7.62 - 0.5, ease: "none" }, 7.62 + 0.5);
+        tl.to("#cam", { scale: 1.0, duration: 0.9, ease: "power2.inOut" }, 21.6);
+        tl.to("#cam", { scale: 1.06, duration: 0.12, ease: "expo.out" }, 23.32);
+        tl.to("#cam", { scale: 1.0, duration: 1.2, ease: "power2.out" }, 23.44);
+        tl.to("#cam", { scale: 1.07, duration: 45.85 - 24.64, ease: "none" }, 24.64);
+        tl.to("#cam", { scale: 1.0, duration: 0.8, ease: "power3.out" }, 45.85);
+        tl.to("#cam", { scale: 1.02, duration: D - 46.65, ease: "sine.in" }, 46.65);
+        tl.fromTo("#fade", { opacity: 0 }, { opacity: 1, duration: 0.62, ease: "power1.in" }, D - 0.62);
+      }
+
+      // legendas: aparecem suaves; cada palavra acende quando é falada
+      qa(".cap").forEach((c) => {
+        const s = +c.dataset.s, e = +c.dataset.e;
+        tl.fromTo(c, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, s - 0.04);
+        c.querySelectorAll(".cw").forEach((w) => tl.to(w, { opacity: 1, duration: 0.1 }, +w.dataset.s));
+        tl.to(c, { opacity: 0, duration: 0.1 }, e - 0.1);
+      });
+
+      kw("#k1", 4.75, 7.25, "behind");
+      kw("#k2", 10.15, 12.25, "front");
+      kw("#k3", 22.55, 24.95, "behind");
+      kw("#k4", 24.95, 27.15, "front");
+      kw("#k5", 45.95, 48.6, "front");
+      kw("#k6", 50.85, 52.64, "behind");
+      pill("#p0", 12.45, 13.5, 1, 0);
+      pill("#p1", 13.5, 14.95, 0, 0);
+      pill("#p2", 14.95, 16.68, 0, 0);
+      pill("#p3", 16.68, 17.48, 0, 0);
+      pill("#p4", 17.48, 18.85, 0, 1);
+      pill("#p5", 34.25, 35.9, 1, 0);
+      pill("#p6", 35.9, 39.3, 0, 0);
+      pill("#p7", 40.05, 44.6, 0, 1);
+      hook();
+      before("#b1", 12.3, 24, 1);
+      before("#b2", 13.3, -24, 2);
+      before("#b3", 14.3, 24, 3);
+      before("#b4", 15.3, -24, 4);
+      before("#b5", 16.3, 24, 5);
+      before("#b6", 17.3, -24, 6);
+      reveal("#r1", 27.2, -24, "side");
+      reveal("#r2", 30.3, 24, "bottom");
+      reveal("#r3", 33.4, -24, "head");
+      reveal("#r4", 36.5, 24, "side");
+      reveal("#r5", 39.6, -24, "bottom");
+      reveal("#r6", 42.7, 24, "head");
+      fan(45.9, 48.55);
+      dim(4.75, 7.25);
+      dim(10.15, 12.25);
+      dim(22.55, 27.15);
+      dim(45.95, 48.6);
+      dim(50.85, 52.64);
+      cam(52.64);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
