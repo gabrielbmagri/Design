@@ -88,6 +88,11 @@ e fotos de antes/depois (ex.: Yuri Teca, demandas atendidas pela prefeitura):
   acima do topo da cabeça; evitar `backdrop-filter`/`filter: blur` em dezenas de elementos
   (limite ~40, senão o render pode sair preto); `data-color-grading` no vídeo de máscara (webm com
   alfa) mantém a transparência, então a cor da pessoa recortada bate com o fundo.
+- FEEDBACK DELE (aprovou o vídeo, mas pediu para a próxima): as demandas precisam ficar MAIS VISÍVEIS.
+  Os cards atrás dele ficaram parcialmente tapados pelo corpo e passaram rápido. Na próxima:
+  cards maiores (ocupando boa parte da largura) e na FRENTE ou num espaço livre ao lado dele,
+  segurar cada antes/depois por mais tempo (≥ 2 s no DEPOIS), em alguns momentos um antes/depois em
+  tela cheia ou dividida (split) com legenda curta da rua, e deixar o "atrás da cabeça" só para as palavras.
 - Projeto modelo: `videos-clientes/yuri-teca/demandas-atendidas-rua/` (build.py gera o index.html).
 
 ## Sempre usar as skills e referências do repositório (pedido dele)
