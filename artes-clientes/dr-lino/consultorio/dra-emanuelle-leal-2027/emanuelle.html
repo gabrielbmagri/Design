@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Playfair; src: url(fonts/PlayfairDisplay.ttf); font-weight: 400 900; }
+  @font-face { font-family: Playfair; src: url(fonts/PlayfairDisplay-Italic.ttf); font-style: italic; font-weight: 400 900; }
+  @font-face { font-family: Montserrat; src: url("fonts/Montserrat[wght].ttf"); font-weight: 100 900; }
+  @font-face { font-family: Vibes; src: url(fonts/GreatVibes-Regular.ttf); }
+  :root { --bg: #F9F8F4; --navy: #17203A; --red: #B5262A; --soft: #F4E4E4; --gray: #5C5F68; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); font-family: Montserrat, sans-serif; color: var(--navy); }
+  .page { position: relative; width: 1080px; height: 100%; overflow: hidden; }
+  .curva { position: absolute; fill: none; stroke: var(--red); stroke-width: 2.2; }
+  .halo { position: absolute; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #F6E3E1 0%, #F3E1DE 52%, rgba(244,228,228,0) 71%); }
+  .anel { position: absolute; border-radius: 50%; border: 2px solid rgba(181,38,42,.22); }
+  #foto { position: absolute; -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 99%); mask-image: linear-gradient(180deg, #000 78%, transparent 99%); }
+  #logo { position: absolute; }
+  .pill { display: inline-flex; align-items: center; gap: 12px; background: var(--red); color: #fff; font: 700 19px/1 Montserrat;
+          letter-spacing: .3em; padding: 15px 28px 15px 22px; border-radius: 40px; }
+  .pill svg { width: 22px; height: 22px; }
+  .bv { font: 400 82px/1 Vibes; color: var(--red); }
+  .dra { font: 700 22px/1 Montserrat; letter-spacing: .42em; color: var(--gray); }
+  .nome { font: 700 84px/1 Playfair; letter-spacing: -.01em; color: var(--navy); }
+  .esp { display: flex; align-items: center; gap: 16px; font: italic 500 40px/1 Playfair; color: var(--red); }
+  .esp::before { content: ""; width: 54px; height: 2px; background: var(--red); }
+  .agenda { display: flex; align-items: center; gap: 22px; background: var(--red); color: #fff; border-radius: 28px;
+            box-shadow: 0 24px 50px rgba(181,38,42,.28); }
+  .agenda .ic { flex-shrink: 0; border-radius: 50%; background: rgba(255,255,255,.16); display: grid; place-items: center; }
+  .agenda .big { font: 800 46px/1 Montserrat; letter-spacing: .02em; }
+  .agenda .sub { margin-top: 10px; font: 500 22px/1.3 Montserrat; color: #FBE9E8; }
+  .agenda .sub b { font-weight: 800; color: #fff; }
+  .ct { display: flex; align-items: center; gap: 16px; background: #fff; border: 1.5px solid #ECE9E3; border-radius: 22px;
+        padding: 16px 26px 16px 16px; box-shadow: 0 14px 34px rgba(23,32,58,.08); }
+  .ct .ic { width: 54px; height: 54px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; flex-shrink: 0; }
+  .ct .ic svg { width: 27px; height: 27px; }
+  .ct small { display: block; font: 700 14px/1 Montserrat; letter-spacing: .22em; color: var(--red); margin-bottom: 7px; }
+  .ct b { font: 700 34px/1 Montserrat; color: var(--navy); }
+  .rodape { position: absolute; left: 0; right: 0; bottom: 0; background: var(--red); color: #fff; display: flex; align-items: center;
+            justify-content: center; gap: 14px; font: 500 25px/1 Montserrat; }
+  .rodape svg { width: 26px; height: 26px; }
+
+  /* ---------- FEED 1080×1350 ---------- */
+  body.feed .halo { width: 860px; height: 860px; right: -170px; top: 250px; }
+  body.feed .anel { width: 760px; height: 760px; right: -120px; top: 300px; }
+  body.feed #foto { width: 800px; right: -150px; bottom: 96px; }
+  body.feed #logo { width: 224px; left: 60px; top: 48px; }
+  body.feed .col { position: absolute; left: 64px; top: 276px; width: 520px; }
+  body.feed .bv { margin-top: 30px; }
+  body.feed .dra { margin-top: 14px; }
+  body.feed .nome { margin-top: 12px; }
+  body.feed .esp { margin-top: 22px; }
+  body.feed .agenda { position: absolute; left: 64px; top: 866px; padding: 24px 36px 24px 24px; }
+  body.feed .agenda .ic { width: 84px; height: 84px; } body.feed .agenda .ic svg { width: 44px; height: 44px; }
+  body.feed .ct { position: absolute; left: 64px; top: 1058px; }
+  body.feed .rodape { height: 96px; }
+
+  /* ---------- STORY 1080×1920 ---------- */
+  body.story { height: 1920px; } body.story .page { height: 1920px; }
+  body.story #logo { width: 250px; left: 50%; transform: translateX(-50%); top: 140px; }
+  body.story .col { position: absolute; left: 0; right: 0; top: 384px; text-align: center; }
+  body.story .col > * { margin-left: auto; margin-right: auto; }
+  body.story .bv { margin-top: 26px; font-size: 92px; }
+  body.story .dra { margin-top: 10px; }
+  body.story .nome { margin-top: 12px; font-size: 96px; }
+  body.story .esp { margin-top: 20px; justify-content: center; }
+  body.story .esp::after { content: ""; width: 54px; height: 2px; background: var(--red); }
+  body.story .halo { width: 900px; height: 900px; left: 90px; top: 772px; }
+  body.story .anel { width: 800px; height: 800px; left: 140px; top: 822px; }
+  body.story #foto { width: 900px; left: 110px; top: 836px; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 96%); mask-image: linear-gradient(180deg, #000 70%, transparent 96%); }
+  body.story .agenda { position: absolute; left: 50%; transform: translateX(-50%); top: 1424px; padding: 26px 40px 26px 26px; white-space: nowrap; }
+  body.story .agenda .ic { width: 92px; height: 92px; } body.story .agenda .ic svg { width: 48px; height: 48px; }
+  body.story .agenda .big { font-size: 52px; } body.story .agenda .sub { font-size: 24px; }
+  body.story .ct { position: absolute; left: 50%; transform: translateX(-50%); top: 1604px; white-space: nowrap; }
+  body.story .rodape { height: 210px; align-items: flex-start; padding-top: 44px; }
+</style>
+</head>
+<body class="feed">
+<div class="page">
+  <svg class="curva" id="c1" style="right:-40px;top:-60px" width="440" height="190" viewBox="0 0 440 190"><path d="M20 0 C 90 120, 270 175, 440 145"/></svg>
+  <svg class="curva" id="c2" style="left:-30px;bottom:96px" width="230" height="190" viewBox="0 0 230 190"><path d="M0 40 C 60 100, 130 160, 205 190"/></svg>
+  <div class="halo"></div><div class="anel"></div>
+  <img id="foto" src="emanuelle_recorte.png" alt="Dra. Emanuelle Leal">
+
+  <img id="logo" src="logo_drlino.png" alt="Dr. Lino Centro Médico">
+  <div class="col">
+    <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.6-4.2 3.8 1.2 5.6L12 15.2 7 18l1.2-5.6L4 8.6 9.6 8z"/></svg>NOVA ESPECIALISTA</div>
+    <div class="bv">Bem-vinda,</div>
+    <div class="dra">DRA.</div>
+    <div class="nome">Emanuelle<br>Leal</div>
+    <div class="esp">Ginecologia</div>
+  </div>
+
+  <div class="agenda">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></div>
+    <div><div class="big">AGENDA ABERTA</div><div class="sub">Atendimentos a partir de <b>18 de janeiro</b></div></div>
+  </div>
+
+  <div class="ct"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#B5262A" stroke-width="2" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z"/></svg></div><div><small>AGENDE PELO WHATSAPP</small><b>(21) 96986-7610</b></div></div>
+
+  <div class="rodape"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>R. Joaquim Coelho Álamo, 57 · Agostinho Porto · São João de Meriti</div>
+</div>
+<script>
+  const f = new URLSearchParams(location.search).get('f') || 'feed';
+  if (f === 'story') {
+    document.body.className = 'story';
+    document.querySelector('.nome').innerHTML = 'Emanuelle Leal';
+    document.getElementById('c2').style.bottom = '210px';
+  }
+</script>
+</body>
+</html>
