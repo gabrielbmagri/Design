@@ -49,6 +49,15 @@ sempre vence; quando ele der um ajuste novo, aplique e ofereça gravar aqui como
     de cauda depois da última fala.
 12. Áudio da voz: passa-alta 80 Hz e loudnorm. Saída comprimida para o celular (~60 MB), enviada como anexo. Micro-fade (15–20 ms) em cada emenda de corte para não dar "tic"; nada de chiado agudo nos efeitos (chocalho e teclas sempre macios). Saída 1080×1920, 30 fps, H.264, comprimida para o celular (~60 MB; ele baixa pelo app). Enviar como anexo (`display: attach`).
 
+13. **Palavra em destaque NÃO se repete na legenda** (pedido dele): se a palavra-chave
+    está na tela (topo/atrás da cabeça), ela sai da legenda naquele trecho, junto com os
+    conectivos colados nela ("o ano de início" → some da legenda). Se a linha da legenda
+    ficar só com conectivo, a linha inteira sai. Cada palavra aparece UMA vez na tela.
+    Implementado em `videos-clientes/dr-lino/brigada-portobello/build_lino.py` (`em_destaque`).
+14. **Palavras-chave nunca tampam o corpo nem são tampadas**: medir o topo da cabeça
+    quadro a quadro pelo matte e usar só a faixa livre acima dela (linha única
+    "2026 *o ano do início*" quando o espaço é curto).
+
 ## Variante: reels "na batida" (barbearia, corte, produto, sem fala)
 
 Quando ele mandar fotos/vídeos curtos de um resultado (ex.: corte de cabelo) e pedir
@@ -94,6 +103,12 @@ e fotos de antes/depois (ex.: Yuri Teca, demandas atendidas pela prefeitura):
   segurar cada antes/depois por mais tempo (≥ 2 s no DEPOIS), em alguns momentos um antes/depois em
   tela cheia ou dividida (split) com legenda curta da rua, e deixar o "atrás da cabeça" só para as palavras.
 - Projeto modelo: `videos-clientes/yuri-teca/demandas-atendidas-rua/` (build.py gera o index.html).
+
+- Projeto modelo 2 (médico/político, Portobello): `videos-clientes/dr-lino/brigada-portobello/` —
+  selo da logo do lugar subindo de trás da cabeça, carrossel 3D das artes da campanha
+  atrás dele, fim esmaecendo para off-white com SÓ a logo oficial (sem número/endereço).
+  Lição HyperFrames: `fromTo` cujo "from" tem opacity precisa de `opacity` no "to" também,
+  senão o elemento não aparece no render.
 
 ## Sempre usar as skills e referências do repositório (pedido dele)
 
