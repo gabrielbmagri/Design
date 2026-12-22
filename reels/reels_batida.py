@@ -25,6 +25,10 @@ W, H, FPS = 1080, 1920, 30
 cfg = json.load(open(sys.argv[1]))
 os.chdir(os.path.dirname(os.path.abspath(sys.argv[1])))
 rng = np.random.default_rng(3)
+INT = cfg.get("intensidade", 1.0)          # 0..1: quanto os efeitos batem (1 = trap pesado, ~0.5 = R&B sutil)
+FIO = cfg.get("raio_estilo") == "fio"      # "fio": fio de luz dourado e liso em vez de raio elétrico azul
+TM = ("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,"
+      "zscale=t=bt709:m=bt709:r=tv,format=yuv420p,")
 
 
 def ease(x):
@@ -58,8 +62,11 @@ for name, path in cfg["fontes"].items():
         continue
     os.makedirs(d, exist_ok=True)
     if not os.listdir(d):
+        trc = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                              "stream=color_transfer", "-of", "csv=p=0", path], capture_output=True, text=True).stdout
+        pre = TM if ("arib-std-b67" in trc or "smpte2084" in trc) else ""  # iPhone HDR -> SDR
         subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf",
-                        f"fps={FPS},scale={int(W*1.2)}:{int(H*1.2)}:force_original_aspect_ratio=increase:"
+                        f"{pre}{cfg.get('pre_cor', '')}fps={FPS},scale={int(W*1.2)}:{int(H*1.2)}:force_original_aspect_ratio=increase:"
                         f"flags=lanczos,crop={int(W*1.2)}:{int(H*1.2)},unsharp=5:5:0.8",
                         "-q:v", "2", f"{d}/%05d.jpg"], check=True)
     SRC[name] = {"dir": d, "n": len(os.listdir(d))}
@@ -158,9 +165,9 @@ def render_plano(p, t, extra_angle=0.0, extra_scale=1.0):
     z0, z1 = p.get("zoom", [1.0, 1.08])
     prog = lt / max(p["t1"] - p["t0"], 0.01)
     scale = (z0 + (z1 - z0) * prog) * extra_scale
-    scale *= 1 + 0.10 * ease(hit(t, KICKS, 0.22)) if t >= DROP else 1  # soco no bumbo
+    scale *= 1 + 0.10 * INT * ease(hit(t, KICKS, 0.22)) if t >= DROP else 1  # soco no bumbo
     sh = hit(t, SNARES, 0.16)
-    dx, dy = (rng.uniform(-1, 1, 2) * 26 * sh) if sh > 0 else (0, 0)
+    dx, dy = (rng.uniform(-1, 1, 2) * 26 * INT * sh) if sh > 0 else (0, 0)
     if p.get("vibrar"):
         dx += rng.uniform(-4, 4); dy += rng.uniform(-4, 4)
     out = warp(img, scale, extra_angle, dx, dy).astype(np.float32)
@@ -194,24 +201,33 @@ def lightning(frame, t, power):
     person = 1 - np.clip(np.squeeze(res.confidence_masks[0].numpy_view()), 0, 1)
     m = (person > 0.5).astype(np.uint8) * 255
     m = cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR)
-    m = cv2.GaussianBlur(m, (9, 9), 0)
+    m = cv2.GaussianBlur(m, (31, 31) if FIO else (9, 9), 0)
     _, m = cv2.threshold(m, 127, 255, cv2.THRESH_BINARY)
+    # só a silhueta principal, sem buracos: evita brilhos soltos no pescoço/roupa
+    cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    if cs:
+        m = np.zeros_like(m); cv2.drawContours(m, [max(cs, key=cv2.contourArea)], -1, 255, -1)
     edge = cv2.dilate(m, np.ones((7, 7), np.uint8)) - m
     # deforma a borda com ruído que muda a cada quadro (efeito elétrico)
     if noise_small is None or int(t * FPS) % 2 == 0:
         noise_small = rng.standard_normal((2, 48, 27)).astype(np.float32)
-    nx = cv2.resize(noise_small[0], (W, H), interpolation=cv2.INTER_CUBIC) * 9
-    ny = cv2.resize(noise_small[1], (W, H), interpolation=cv2.INTER_CUBIC) * 9
+    amp = 3 if FIO else 9
+    nx = cv2.resize(noise_small[0], (W, H), interpolation=cv2.INTER_CUBIC) * amp
+    ny = cv2.resize(noise_small[1], (W, H), interpolation=cv2.INTER_CUBIC) * amp
     gx, gy = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
     edge = cv2.remap(edge, gx + nx, gy + ny, cv2.INTER_LINEAR)
     # faíscas: buracos aleatórios para a linha parecer descarga, não contorno liso
     mask_break = (cv2.resize(rng.random((96, 54)).astype(np.float32), (W, H),
                              interpolation=cv2.INTER_NEAREST) > 0.18).astype(np.float32)
+    if FIO:  # fio contínuo com um ponto de brilho percorrendo o contorno
+        gyy = np.arange(H, dtype=np.float32)[:, None] / H
+        travel = np.exp(-((gyy - ((t * 0.55) % 1.3 - 0.15)) / 0.09) ** 2)
+        mask_break = 0.55 + 0.45 * np.broadcast_to(travel, (H, W)) * 2
     e = edge.astype(np.float32) / 255 * mask_break
-    flick = 0.65 + 0.35 * rng.random()
+    flick = (0.9 + 0.1 * rng.random()) if FIO else (0.65 + 0.35 * rng.random())
     I = power * flick * (1 + 0.8 * hit(t, KICKS, 0.25))
     glow = cv2.GaussianBlur(e, (0, 0), 18) * 4.5 + cv2.GaussianBlur(e, (0, 0), 5) * 1.8
-    color = np.array([255, 150, 40], np.float32)  # BGR: azul elétrico
+    color = np.array([90, 190, 255], np.float32) if FIO else np.array([255, 150, 40], np.float32)  # BGR: dourado | azul
     frame = frame + glow[..., None] * color * I + e[..., None] * 255 * 0.9 * I  # núcleo branco
     return frame
 
@@ -246,14 +262,14 @@ for n in range(nfr):
     # separação RGB na caixa
     rs = hit(t, SNARES, 0.12)
     if rs > 0 or (p.get("vibrar") and n % 3 == 0):
-        dx = int(16 * rs) + (4 if p.get("vibrar") else 0)
+        dx = int(16 * INT * rs) + (int(4 * INT) if p.get("vibrar") else 0)
         fr[..., 0] = np.roll(fr[..., 0], dx, axis=1)
         fr[..., 2] = np.roll(fr[..., 2], -dx, axis=1)
     # flash: drop, golpe final e transições marcadas
     fl = max(hit(t, [DROP, FIM], 0.25), hit(t, [c for c, pp in zip(CUTS, planos[1:])
                                                 if pp.get("transicao") in ("flash", "giro")], 0.12) * 0.6)
     if fl > 0:
-        fr = fr + (255 - fr) * fl * 0.85
+        fr = fr + (255 - fr) * fl * 0.85 * (0.4 + 0.6 * INT)
     enc.stdin.write(np.clip(fr, 0, 255).astype(np.uint8).tobytes())
     if n % 60 == 0:
         print(f"{n}/{nfr}", flush=True)
@@ -268,15 +284,24 @@ for c, pp in zip(CUTS, planos[1:]):
         w_ = musica.whoosh() * cfg.get("volume_whoosh", 0.5)
         st = max(c - 0.62, 0)  # o "brilho" do whoosh cai em cima do corte
         musica.add(sfx[:, 0], int(st * musica.SR), w_); musica.add(sfx[:, 1], int(st * musica.SR), w_)
+# brilho suave quando o contorno de luz acende
+for pp in planos:
+    if pp.get("raio", 0) > 0:
+        n_ = int(musica.SR * 1.0); tt = np.arange(n_) / musica.SR
+        sh_ = sum(a_ * np.sin(2 * np.pi * f_ * tt) * np.exp(-tt * (4 + 2 * k_))
+                  for k_, (f_, a_) in enumerate([(1568, 1), (2093, .7), (2637, .5), (3136, .35)])) * 0.12
+        sh_ *= 1 - np.exp(-tt * 300)
+        j_ = int(pp["t0"] * musica.SR)
+        musica.add(sfx[:, 0], j_, sh_ * cfg.get("volume_brilho", 1.0)); musica.add(sfx[:, 1], j_, sh_ * cfg.get("volume_brilho", 1.0))
 musica.save_raw("efeitos.wav", sfx)
-grade = ("curves=r='0/0.02 0.5/0.53 1/0.97':g='0/0.02 0.5/0.49 1/0.94':b='0/0.06 0.5/0.47 1/0.88',"
+grade = cfg.get("grade") or ("curves=r='0/0.02 0.5/0.53 1/0.97':g='0/0.02 0.5/0.49 1/0.94':b='0/0.06 0.5/0.47 1/0.88',"
          "eq=contrast=1.14:saturation=1.08,vignette=angle=PI/7,noise=alls=6:allf=t")
 fade = cfg.get("esmaecer", 1.0)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "video_mudo.mp4", "-i", "trilha.wav", "-i", "efeitos.wav",
                 "-filter_complex",
                 f"[0:v]{grade},fade=t=out:st={TOTAL - fade:.2f}:d={fade:.2f}[v];"
                 f"[1:a][2:a]amix=inputs=2:normalize=0:duration=first,"
-                f"loudnorm=I=-11:TP=-1:LRA=9,afade=t=out:st={TOTAL - fade:.2f}:d={fade:.2f}[a]",
+                f"loudnorm=I={cfg.get('lufs', -11)}:TP=-1:LRA=9,afade=t=out:st={TOTAL - fade:.2f}:d={fade:.2f}[a]",
                 "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "19", "-maxrate", "10M",
                 "-bufsize", "20M", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
                 "-shortest", "-movflags", "+faststart", cfg["saida"]], check=True)

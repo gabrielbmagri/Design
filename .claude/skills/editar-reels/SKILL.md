@@ -76,6 +76,12 @@ Quando ele mandar fotos/vídeos curtos de um resultado (ex.: corte de cabelo) e 
 - Barbearia Rei do Disfarce: logo recortada em `reels/projetos/rei-do-disfarce/logo.png`;
   máx. 12 s, ~4 s de cada vídeo na ordem que ele mandar, sem legenda nem narração.
 - Exemplos: `reels/projetos/barbearia-corte/config.json`, `reels/projetos/rei-do-disfarce/config.json`.
+- Pegada R&B (ex.: barbeiro Rodrigo, "batida tipo Wonderful do Ja Rule"): trilha `estilo: "rnb"`
+  (88 BPM, piano elétrico, sub grave, estalo no 2 e no 4, chimbal com swing, chiado de vinil),
+  `"intensidade": 0.5` (soco, tremida, RGB e flash pela metade: "um pouquinho de cada, sem exagero"),
+  `"raio_estilo": "fio"` (fio de luz DOURADO e liso no contorno, com um ponto de brilho percorrendo,
+  em vez do raio azul), `pre_cor`/`grade` quentes, `lufs` -13. Vídeos HDR do iPhone (HLG) são
+  convertidos para SDR automaticamente. Exemplo: `reels/projetos/rodrigo-barbeiro/config.json`.
 
 ## Variante: fala andando na rua + antes e depois em cards de vidro (político)
 

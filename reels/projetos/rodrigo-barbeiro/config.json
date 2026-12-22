@@ -1,0 +1,26 @@
+{
+ "fontes": {"a": "src/v1.mov", "b": "src/v2.mov", "c": "src/v3.mov", "d": "src/v4.mov"},
+ "trilha": {"bpm": 88, "compassos": 4, "intro": 4, "estilo": "rnb"},
+ "intensidade": 0.5,
+ "raio_estilo": "fio",
+ "pre_cor": "eq=contrast=1.05:saturation=1.04:gamma=1.02,colorbalance=rm=0.03:bm=-0.03:rh=0.02:bh=-0.03,",
+ "grade": "curves=r='0/0.03 0.5/0.53 1/0.97':g='0/0.025 0.5/0.5 1/0.95':b='0/0.05 0.5/0.47 1/0.9',eq=contrast=1.08:saturation=1.02,vignette=angle=PI/6,noise=alls=4:allf=t",
+ "planos": [
+  {"fonte": "b", "batidas": 2, "ini": 0.3, "vel": 0.6, "zoom": [1.0, 1.1]},
+  {"fonte": "a", "batidas": 2, "ini": 0.6, "vel": 0.7, "transicao": "zoom", "zoom": [1.05, 1.12]},
+  {"fonte": "c", "batidas": 2, "ini": 0.0, "vel": 1.1, "transicao": "flash", "raio": 0.55, "zoom": [1.08, 1.0]},
+  {"fonte": "c", "batidas": 2, "ini": 5.5, "vel": 0.9, "transicao": "giro", "zoom": [1.0, 1.06]},
+  {"fonte": "b", "batidas": 2, "ini": 3.2, "vel": 1.2, "zoom": [1.1, 1.0], "vibrar": true},
+  {"fonte": "c", "batidas": 2, "ini": 11.5, "vel": 0.55, "raio": 0.7, "zoom": [1.0, 1.08]},
+  {"fonte": "d", "batidas": 2, "ini": 0.4, "vel": 1.1, "transicao": "giro", "zoom": [1.06, 1.0]},
+  {"fonte": "d", "batidas": 2, "ini": 6.0, "vel": 0.6, "raio": 0.6, "zoom": [1.0, 1.08],
+   "sobre": {"fonte": "c", "ini": 14.0, "alpha": 0.22}},
+  {"fonte": "d", "batidas": 2, "ini": 10.5, "vel": 1.0, "transicao": "zoom", "zoom": [1.0, 1.05]},
+  {"fonte": "d", "batidas": 2, "ini": 15.4, "vel": 0.5, "transicao": "flash", "raio": 0.8, "zoom": [1.0, 1.1]}
+ ],
+ "saida": "Reels-Rodrigo-Barbeiro.mp4",
+ "esmaecer": 1.2,
+ "volume_whoosh": 0.32,
+ "volume_brilho": 0.8,
+ "lufs": -13
+}
