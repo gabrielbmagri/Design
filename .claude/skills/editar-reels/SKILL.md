@@ -93,6 +93,9 @@ Quando ele mandar fotos/vídeos curtos de um resultado (ex.: corte de cabelo) e 
   Ele AMOU o recorte: nas telas divididas a pessoa (só o cliente sentado, nunca o barbeiro) é
   recortada e salta por cima dos blocos (`recorte`), cópias recortadas entram deslizando
   (`adesivos`) e metade dos rabiscos de luz passa por trás dela. Usar planos só com o cliente.
+  IMPACTO (`impactos`): nos cortes de chicote, o recorte do PRÓXIMO plano vem flutuando de baixo
+  ou do lado, acelera, bate no recorte da tela e toma o lugar dele no corte, com estouro (flash),
+  tremor, giro leve e separação RGB. É o efeito favorito dele nesse modelo.
 
 ## Variante: fala andando na rua + antes e depois em cards de vidro (político)
 

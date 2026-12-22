@@ -311,6 +311,47 @@ for n in range(nfr):
         for sk, cx, cy, sc_, t_in, t_out, frm in cfg.get("adesivos", []):
             if t_in <= t < t_out:
                 sticker(fr, sk, t - t_in, cx, cy, sc_, t_in, t, frm)
+        # IMPACTO: o recorte do PRÓXIMO plano vem flutuando (de baixo ou do lado), acelera,
+        # bate no recorte que está na tela e toma o lugar dele no corte (com tremor)
+        for tc, nk, frm, t_st in cfg.get("impactos", []):
+            if t_st <= t < tc:
+                u = (t - t_st) / (tc - t_st)
+                key_ = "imp_" + nk
+                if key_ not in _mcache:
+                    im0 = shot(nk, 0.0)
+                    _mcache[key_] = (im0, matte(im0))
+                im0, m0 = _mcache[key_]
+                g = u ** 2.6                                  # flutua devagar e acelera no fim
+                sc_ = 0.40 + 0.60 * g
+                sx, sy = {"bottom": (0.0, 0.62), "left": (-0.62, 0.32), "right": (0.62, 0.32),
+                          "bottomleft": (-0.38, 0.55), "bottomright": (0.38, 0.55)}[frm]
+                bob = np.sin(u * np.pi * 2.2) * 0.012 * (1 - g)
+                ox, oy = sx * W * (1 - g), (sy * (1 - g) + bob) * H
+                w_, h_ = int(W * sc_), int(H * sc_)
+                imr = cv2.resize(im0, (w_, h_)); mr = cv2.resize(m0, (w_, h_))
+                if u > 0.82:  # rastro de velocidade no final do voo
+                    k_ = int(40 * (u - 0.82) / 0.18) * 2 + 1
+                    imr = cv2.blur(imr, (1, k_) if frm == "bottom" else (k_, 1))
+                    mr = cv2.blur(mr, (1, k_) if frm == "bottom" else (k_, 1))
+                x = int(W / 2 - w_ / 2 + ox); y = int(H / 2 - h_ / 2 + oy)
+                x0, y0, x1, y1 = max(x, 0), max(y, 0), min(x + w_, W), min(y + h_, H)
+                if x1 > x0 and y1 > y0:
+                    mm = mr[y0 - y:y1 - y, x0 - x:x1 - x][..., None]
+                    shd = cv2.GaussianBlur(mm[..., 0], (0, 0), 18)[..., None] * 0.5
+                    fr[y0:y1, x0:x1] = fr[y0:y1, x0:x1] * (1 - shd)
+                    fr[y0:y1, x0:x1] = fr[y0:y1, x0:x1] * (1 - mm) + imr[y0 - y:y1 - y, x0 - x:x1 - x] * mm
+            # batida: estouro + tremor quando ele toma o lugar
+            d_ = t - tc
+            if 0 <= d_ < 0.32:
+                q = 1 - d_ / 0.32
+                amp = q ** 1.6
+                M = cv2.getRotationMatrix2D((W / 2, H / 2), float(rng.uniform(-1.6, 1.6) * amp), 1 + 0.07 * amp)
+                M[0, 2] += rng.uniform(-38, 38) * amp; M[1, 2] += rng.uniform(-38, 38) * amp
+                fr = cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+                sp = int(14 * amp)
+                if sp:
+                    fr[..., 0] = np.roll(fr[..., 0], sp, axis=1); fr[..., 2] = np.roll(fr[..., 2], -sp, axis=1)
+                fr = fr + (255 - fr) * 0.45 * max(0.0, 1 - d_ / 0.1)
         # glitch de listras
         for gt in cfg.get("listras", [11.23, 14.10, 18.20]):
             if gt <= t < gt + 0.17:
