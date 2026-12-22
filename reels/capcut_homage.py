@@ -71,11 +71,65 @@ def warp(img, scale, dx=0.0, dy=0.0, ang=0.0, w=W, h=H):
 
 P = cfg["planos"]
 
+# ------------------------------------------------------------ recorte da pessoa (MediaPipe)
+import mediapipe as mp
+from mediapipe.tasks.python import BaseOptions, vision
+SEG = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(
+    base_options=BaseOptions(model_asset_path=cfg.get("modelo_seg", "models/selfie_multiclass.tflite")),
+    output_confidence_masks=True))
+_mcache = {}
+
+
+def matte(img, key=None):
+    """máscara 0..1 só da silhueta principal (maior região, sem buracos), borda suave."""
+    if key is not None and key in _mcache:
+        return _mcache[key]
+    h, w = img.shape[:2]
+    small = cv2.cvtColor(cv2.resize(np.clip(img, 0, 255).astype(np.uint8), (540, 960)), cv2.COLOR_BGR2RGB)
+    r = SEG.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(small)))
+    conf = 1 - np.clip(np.squeeze(r.confidence_masks[0].numpy_view()), 0, 1)
+    conf = cv2.resize(conf.astype(np.float32), (540, 960))
+    b = (conf > 0.5).astype(np.uint8) * 255
+    cs, _ = cv2.findContours(b, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    keep = np.zeros_like(b)
+    if cs:
+        cv2.drawContours(keep, [max(cs, key=cv2.contourArea)], -1, 255, -1)
+    m = np.minimum(conf * 1.6, 1.0) * (cv2.dilate(keep, np.ones((9, 9), np.uint8)) / 255.0)
+    m = np.maximum(m, keep / 255.0 * 0.0)
+    m = cv2.GaussianBlur(cv2.resize(m.astype(np.float32), (w, h)), (0, 0), 2.0)
+    m = np.clip((m - 0.35) / 0.4, 0, 1)
+    if key is not None:
+        _mcache[key] = m
+    return m
+
 
 def shot(key, lt, seg=2.0, w=W, h=H, extra=1.0):
-    s, ini, vel, z0, z1 = P[key]
+    s, ini, vel, z0, z1 = P[key][:5]
+    dx, dy = (P[key][5:7] + [0, 0])[:2] if len(P[key]) > 5 else (0, 0)
     z = z0 + (z1 - z0) * min(lt / max(seg, 0.1), 1.0)
-    return warp(src(s, ini + lt * vel), z * extra, w=w, h=h).astype(np.float32)
+    return warp(src(s, ini + lt * vel), z * extra, dx, dy, w=w, h=h).astype(np.float32)
+
+
+def sticker(canvas, key, lt, cx, cy, scale, appear, t, frm):
+    """pessoa recortada (sem fundo) entrando deslizando, por cima de tudo."""
+    q = ease((t - appear) / 0.25)
+    if q <= 0:
+        return
+    s = P[key][0]
+    im = shot(key, lt)
+    m = matte(im, key=key if s in FOTOS else None)
+    w, h = int(W * scale), int(H * scale)
+    im = cv2.resize(im, (w, h)); m = cv2.resize(m, (w, h))
+    off = {"left": (-(1 - q) * W, 0), "right": ((1 - q) * W, 0), "bottom": (0, (1 - q) * H), "top": (0, -(1 - q) * H)}[frm]
+    x = int(cx * W - w / 2 + off[0]); y = int(cy * H - h / 2 + off[1])
+    x0, y0, x1, y1 = max(x, 0), max(y, 0), min(x + w, W), min(y + h, H)
+    if x1 <= x0 or y1 <= y0:
+        return
+    mm = m[y0 - y:y1 - y, x0 - x:x1 - x][..., None]
+    # sombra suave para descolar do fundo
+    sh = cv2.GaussianBlur(mm[..., 0], (0, 0), 14)[..., None] * 0.45
+    canvas[y0:y1, x0:x1] *= 1 - sh
+    canvas[y0:y1, x0:x1] = canvas[y0:y1, x0:x1] * (1 - mm) + im[y0 - y:y1 - y, x0 - x:x1 - x] * mm
 
 
 # ------------------------------------------------------------ efeitos
@@ -107,7 +161,7 @@ def streaks(img, power, seed):
 SCR = {}
 
 
-def scribbles(t, t0, t1, cx, cy, rad, seed):
+def scribbles(t, t0, t1, cx, cy, rad, seed, part=None):
     """rabiscos de luz branca com faíscas, desenhados em volta do assunto."""
     key = seed
     if key not in SCR:
@@ -138,14 +192,16 @@ def scribbles(t, t0, t1, cx, cy, rad, seed):
         return None
     s = 2
     cv_ = np.zeros((H // s, W // s), np.float32)
-    for pts, off, th in curves:
+    for ci, (pts, off, th) in enumerate(curves):
+        if part is not None and ci % 2 != part:
+            continue
         u = np.clip((q - off) / 0.55, 0, 1)
         tail = np.clip((q - off - 0.3) / 0.6, 0, 1)
         n = len(pts)
         a, b = int(tail * n), int(ease(u) * n)
         if b - a > 2:
             cv2.polylines(cv_, [(pts[a:b] / s).astype(np.int32)], False, 1.0, max(1, int(th / s + 0.5)), cv2.LINE_AA)
-    for x, y, off, sz in sparks:
+    for x, y, off, sz in (sparks if part != 0 else []):
         v = np.clip(1 - abs(q - off - 0.25) / 0.25, 0, 1)
         if v > 0:
             cv2.circle(cv_, (int(x / s), int(y / s)), max(1, int(sz * v / s)), float(v), -1, cv2.LINE_AA)
@@ -241,19 +297,37 @@ for n in range(nfr):
                 edge = np.exp(-((np.arange(H) - yy) / 6.0) ** 2)[:, None, None] * 140
                 fr = fr + edge * (np.arange(H)[:, None, None] <= yy + 12)
             fr[yy:] = 0
+        base = fr.copy()
         # telas divididas
         for tk, x, y, w, h, t_in, t_out, frm in TILES:
             if t_in <= t < t_out:
                 tile(fr, tk, t - t_in, (x * W, y * H, w * W, h * H), t_in, t, frm)
+        # pessoa recortada por cima dos blocos (salta para fora da grade, como o carro no modelo)
+        for r0, r1 in cfg.get("recorte", []):
+            if r0 <= t < r1:
+                m = matte(base)[..., None]
+                sh = cv2.GaussianBlur(m[..., 0], (0, 0), 16)[..., None] * 0.4
+                fr = fr * (1 - sh * (1 - m)) * (1 - m) + base * m
+        for sk, cx, cy, sc_, t_in, t_out, frm in cfg.get("adesivos", []):
+            if t_in <= t < t_out:
+                sticker(fr, sk, t - t_in, cx, cy, sc_, t_in, t, frm)
         # glitch de listras
         for gt in cfg.get("listras", [11.23, 14.10, 18.20]):
             if gt <= t < gt + 0.17:
                 fr = streaks(fr, 1 - (t - gt) / 0.17, int(t * 1000))
         # rabiscos de luz
         for k_, (s0, s1, cx, cy, rad) in enumerate(SCRIBBLE):
-            sc = scribbles(t, s0, s1, cx * W, cy * H, rad * W, 100 + k_)
-            if sc is not None:
-                fr = fr + (255 - fr) * np.clip(sc, 0, 1)[..., None]
+            if not (s0 <= t <= s1):
+                continue
+            # metade dos rabiscos passa POR TRÁS da pessoa e metade pela frente (luz envolvendo)
+            clean = fr.copy()
+            back = scribbles(t, s0, s1, cx * W, cy * H, rad * W, 100 + k_, part=0)
+            front = scribbles(t, s0, s1, cx * W, cy * H, rad * W, 100 + k_, part=1)
+            if back is not None:
+                m = matte(clean)[..., None]
+                fr = (fr + (255 - fr) * np.clip(back, 0, 1)[..., None]) * (1 - m) + clean * m
+            if front is not None:
+                fr = fr + (255 - fr) * np.clip(front, 0, 1)[..., None]
         # brilho de lente (10,8 s no modelo)
         for lt_ in cfg.get("brilhos", [10.80]):
             v = flash(t, lt_, 0.35, 0.9)

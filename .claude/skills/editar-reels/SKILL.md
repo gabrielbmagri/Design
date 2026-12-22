@@ -90,6 +90,9 @@ Quando ele mandar fotos/vídeos curtos de um resultado (ex.: corte de cabelo) e 
   (21,7 s, ~117 BPM) já recriado em `reels/capcut_homage.py` (config de exemplo:
   `reels/projetos/rodrigo-barbeiro/homage.json`): abertura com revelação em faixa, chicotes a cada
   4 tempos, telas divididas, glitch de listras, rabiscos de luz, flashes e cortes secos no final.
+  Ele AMOU o recorte: nas telas divididas a pessoa (só o cliente sentado, nunca o barbeiro) é
+  recortada e salta por cima dos blocos (`recorte`), cópias recortadas entram deslizando
+  (`adesivos`) e metade dos rabiscos de luz passa por trás dela. Usar planos só com o cliente.
 
 ## Variante: fala andando na rua + antes e depois em cards de vidro (político)
 
