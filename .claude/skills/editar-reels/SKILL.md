@@ -82,6 +82,14 @@ Quando ele mandar fotos/vídeos curtos de um resultado (ex.: corte de cabelo) e 
   `"raio_estilo": "fio"` (fio de luz DOURADO e liso no contorno, com um ponto de brilho percorrendo,
   em vez do raio azul), `pre_cor`/`grade` quentes, `lufs` -13. Vídeos HDR do iPhone (HLG) são
   convertidos para SDR automaticamente. Exemplo: `reels/projetos/rodrigo-barbeiro/config.json`.
+- MODELO DO CAPCUT que ele mandar ("quero igual"): abrir o link (curl segue para
+  `capcut.com/template-detail/...`; a prévia está em `og:video:secure_url`), medir os cortes
+  quadro a quadro (diferença entre quadros) e copiar a linha do tempo EXATA, trocando o assunto
+  pelo material dele. Ele insere a música original depois no app, então entregar SEM ÁUDIO e
+  com os cortes nos mesmos tempos do modelo (música começando do 0). Modelo "Homage X No Batidão"
+  (21,7 s, ~117 BPM) já recriado em `reels/capcut_homage.py` (config de exemplo:
+  `reels/projetos/rodrigo-barbeiro/homage.json`): abertura com revelação em faixa, chicotes a cada
+  4 tempos, telas divididas, glitch de listras, rabiscos de luz, flashes e cortes secos no final.
 
 ## Variante: fala andando na rua + antes e depois em cards de vidro (político)
 
