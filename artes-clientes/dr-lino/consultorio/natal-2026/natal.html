@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Playfair; src: url(fonts/PlayfairDisplay.ttf); font-weight: 400 900; }
+  @font-face { font-family: Playfair; src: url(fonts/PlayfairDisplay-Italic.ttf); font-style: italic; font-weight: 400 900; }
+  @font-face { font-family: Montserrat; src: url("fonts/Montserrat[wght].ttf"); font-weight: 100 900; }
+  @font-face { font-family: Vibes; src: url(fonts/GreatVibes-Regular.ttf); }
+  :root { --bg: #F9F8F4; --navy: #17203A; --red: #B5262A; --soft: #F4E4E4; --gray: #5C5F68; --gold: #C9A45C; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); font-family: Montserrat, sans-serif; color: var(--navy); }
+  .page { position: relative; width: 1080px; height: 100%; overflow: hidden; }
+  .curva { position: absolute; fill: none; stroke: var(--red); stroke-width: 2.2; }
+  .halo { position: absolute; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #F6E3E1 0%, #F3E1DE 52%, rgba(244,228,228,0) 71%); }
+  .anel { position: absolute; border-radius: 50%; border: 2px solid rgba(181,38,42,.22); }
+  #foto { position: absolute; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 97%); mask-image: linear-gradient(180deg, #000 70%, transparent 97%); }
+  #logo { position: absolute; }
+  /* enfeites de Natal em traço fino, pendurados */
+  .enf { position: absolute; top: 0; }
+  .enf .fio { position: absolute; left: 50%; top: 0; width: 1.5px; background: rgba(181,38,42,.55); }
+  .enf svg { position: absolute; left: 50%; transform: translateX(-50%); overflow: visible; }
+  .bri { position: absolute; }
+  .pill { display: inline-flex; align-items: center; gap: 12px; background: var(--red); color: #fff; font: 700 19px/1 Montserrat;
+          letter-spacing: .3em; padding: 15px 28px 15px 22px; border-radius: 40px; }
+  .pill svg { width: 22px; height: 22px; }
+  .feliz { font: 400 150px/1 Vibes; color: var(--red); }
+  .natal { font: 800 132px/.9 Playfair; letter-spacing: .04em; color: var(--navy); }
+  .linha { display: flex; align-items: center; gap: 14px; }
+  .linha i { width: 70px; height: 2px; background: var(--red); }
+  .linha b { width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+  .msg { font: 500 27px/1.5 Montserrat; color: var(--gray); }
+  .msg em { font: italic 600 31px/1.3 Playfair; color: var(--red); }
+  .ass small { display: block; font: 700 16px/1 Montserrat; letter-spacing: .3em; color: var(--gray); }
+  .ass span { display: block; font: 400 64px/1 Vibes; color: var(--navy); margin-top: 6px; }
+  .rodape { position: absolute; left: 0; right: 0; bottom: 0; background: var(--red); color: #fff; display: flex; align-items: center;
+            justify-content: center; gap: 16px; font: italic 500 30px/1 Playfair; letter-spacing: .01em; }
+  .rodape svg { width: 24px; height: 24px; }
+
+  /* ---------- FEED 1080×1350 ---------- */
+  body.feed .halo { width: 860px; height: 860px; right: -190px; top: 240px; }
+  body.feed .anel { width: 760px; height: 760px; right: -140px; top: 290px; }
+  body.feed #foto { height: 1080px; right: -60px; bottom: 96px; }
+  body.feed #logo { width: 224px; left: 60px; top: 48px; }
+  body.feed .col { position: absolute; left: 64px; top: 262px; width: 560px; }
+  body.feed .feliz { margin-top: 30px; margin-left: -6px; }
+  body.feed .natal { margin-top: -18px; }
+  body.feed .linha { margin-top: 30px; }
+  body.feed .msg { margin-top: 28px; width: 500px; }
+  body.feed .ass { margin-top: 34px; }
+  body.feed .rodape { height: 96px; }
+
+  /* ---------- STORY 1080×1920 ---------- */
+  body.story { height: 1920px; } body.story .page { height: 1920px; }
+  body.story #logo { width: 250px; left: 50%; transform: translateX(-50%); top: 150px; }
+  body.story .col { position: absolute; left: 0; right: 0; top: 400px; text-align: center; }
+  body.story .col > * { margin-left: auto; margin-right: auto; }
+  body.story .feliz { margin-top: 26px; font-size: 160px; }
+  body.story .natal { margin-top: -18px; font-size: 140px; }
+  body.story .linha { justify-content: center; margin-top: 26px; }
+  body.story .halo { width: 820px; height: 820px; left: 130px; top: 800px; }
+  body.story .anel { width: 720px; height: 720px; left: 180px; top: 850px; }
+  body.story #foto { height: 860px; left: 50%; transform: translateX(-50%); top: 790px; -webkit-mask-image: linear-gradient(180deg, #000 56%, transparent 80%); mask-image: linear-gradient(180deg, #000 56%, transparent 80%); }
+  body.story .baixo { position: absolute; left: 100px; right: 100px; top: 1448px; text-align: center; }
+  body.story .msg { font-size: 28px; } body.story .msg em { font-size: 32px; }
+  body.story .ass { margin-top: 20px; } body.story .ass span { font-size: 60px; }
+  body.story .rodape { height: 200px; align-items: flex-start; padding-top: 46px; }
+</style>
+</head>
+<body class="feed">
+<div class="page">
+  <svg class="curva" id="c1" style="right:-40px;top:-60px" width="440" height="190" viewBox="0 0 440 190"><path d="M20 0 C 90 120, 270 175, 440 145"/></svg>
+  <svg class="curva" id="c2" style="left:-30px;bottom:96px" width="230" height="190" viewBox="0 0 230 190"><path d="M0 40 C 60 100, 130 160, 205 190"/></svg>
+  <div class="halo"></div><div class="anel"></div>
+  <img id="foto" src="lino_recorte.png" alt="Dr. Lino">
+  <div id="enfeites"></div>
+
+  <img id="logo" src="logo_drlino.png" alt="Dr. Lino Centro Médico">
+  <div class="col">
+    <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.6-4.2 3.8 1.2 5.6L12 15.2 7 18l1.2-5.6L4 8.6 9.6 8z"/></svg>BOAS FESTAS</div>
+    <div class="feliz">Feliz</div>
+    <div class="natal">NATAL</div>
+    <div class="linha"><i></i><b></b><i></i></div>
+    <div class="feedtxt">
+      <p class="msg">Que este Natal renove a <em>fé, a esperança e a saúde</em> em cada lar. Desejamos a você e à sua família dias de paz e um novo ano abençoado.</p>
+      <div class="ass"><small>COM CARINHO,</small><span>Dr. Lino e equipe</span></div>
+    </div>
+  </div>
+  <div class="rodape"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6 2.1 7.1L12 17l-6.3 4 2.1-7.1L2 9.3l7.4-.4z"/></svg>Feliz Natal e um 2027 de muita saúde<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6 2.1 7.1L12 17l-6.3 4 2.1-7.1L2 9.3l7.4-.4z"/></svg></div>
+</div>
+<script>
+  const f = new URLSearchParams(location.search).get('f') || 'feed';
+  // enfeites: bola, estrela e bola, em traço fino vermelho e azul-marinho, com brilhos dourados
+  const bola = (r, cor) => `<svg width="${r*2}" height="${r*2+16}" viewBox="${-r} -16 ${r*2} ${r*2+16}">
+      <rect x="-7" y="-14" width="14" height="12" rx="2" fill="none" stroke="${cor}" stroke-width="2"/>
+      <circle cx="0" cy="${r}" r="${r-2}" fill="rgba(255,255,255,.55)" stroke="${cor}" stroke-width="2.2"/>
+      <path d="M${-r+6} ${r-4} Q0 ${r+10} ${r-6} ${r-4}" fill="none" stroke="${cor}" stroke-width="1.6" opacity=".7"/>
+      <circle cx="${-r*0.35}" cy="${r*0.62}" r="${r*0.12}" fill="${cor}" opacity=".25"/></svg>`;
+  const estrela = (r, cor) => `<svg width="${r*2}" height="${r*2}" viewBox="${-r} ${-r} ${r*2} ${r*2}">
+      <path d="${Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5, rr=i%2?r*0.42:r;return (i?'L':'M')+(Math.cos(a)*rr).toFixed(1)+' '+(Math.sin(a)*rr+r*0.05).toFixed(1)}).join(' ')}Z"
+        fill="rgba(255,255,255,.5)" stroke="${cor}" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
+  const ENF = f === 'story'
+    ? [[110, 230, bola(44, '#B5262A')], [215, 120, estrela(30, '#17203A')], [870, 170, bola(36, '#17203A')], [975, 280, bola(46, '#B5262A')]]
+    : [[655, 150, bola(42, '#B5262A')], [760, 70, estrela(28, '#17203A')], [860, 120, bola(34, '#17203A')], [985, 210, bola(48, '#B5262A')]];
+  const BRI = f === 'story'
+    ? [[300, 330, 18], [790, 300, 14], [150, 1000, 16], [930, 1040, 20], [880, 820, 12]]
+    : [[600, 330, 16], [1020, 420, 14], [700, 560, 12], [1030, 760, 18], [560, 930, 12]];
+  const box = document.getElementById('enfeites');
+  for (const [x, len, svg] of ENF)
+    box.insertAdjacentHTML('beforeend', `<div class="enf" style="left:${x}px"><div class="fio" style="height:${len}px"></div><div style="position:absolute;left:0;top:${len-2}px">${svg}</div></div>`);
+  for (const [x, y, s] of BRI)
+    box.insertAdjacentHTML('beforeend', `<svg class="bri" style="left:${x-s}px;top:${y-s}px" width="${s*2}" height="${s*2}" viewBox="-10 -10 20 20"><path d="M0 -10 Q1.2 -1.2 10 0 Q1.2 1.2 0 10 Q-1.2 1.2 -10 0 Q-1.2 -1.2 0 -10Z" fill="#C9A45C"/></svg>`);
+  if (f === 'story') {
+    document.body.className = 'story';
+    const t = document.querySelector('.feedtxt'); t.classList.add('baixo'); document.querySelector('.page').appendChild(t);
+    document.getElementById('c2').style.bottom = '200px';
+  }
+</script>
+</body>
+</html>
