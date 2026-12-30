@@ -2,8 +2,8 @@
 
 Mensagem pessoal do Dr. Lino, sem "Centro Médico" e sem nenhuma informação comercial. São duas versões, cada
 uma em feed (1080×1350) e story (1080×1920):
-- **São João de Meriti** (`?c=sjm`): "Aos pacientes e amigos de São João de Meriti";
-- **Mangaratiba** (`?c=mangaratiba`): "Aos pacientes e amigos de Mangaratiba".
+- **São João de Meriti** (`?c=sjm`): "Aos pacientes e amigos de São João de Meriti e região";
+- **Mangaratiba** (`?c=mangaratiba`): "Aos pacientes e amigos de Mangaratiba e região".
 
 - **Arquivos:** `ano-novo.html` (`?f=feed|story&c=sjm|mangaratiba`); `shot.cjs` gera os 4 PNGs.
 - **Marca pessoal:** o monograma DL e "DR. LINO" refeitos em texto (Playfair) com gradiente dourado. Sem

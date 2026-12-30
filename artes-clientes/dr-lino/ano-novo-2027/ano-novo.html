@@ -35,7 +35,8 @@
   .marca .fi { display: block; height: 1.5px; width: 5.2em; margin: .32em auto 0; background: linear-gradient(90deg, rgba(201,162,78,0), #C9A24E, rgba(201,162,78,0)); }
 
   .ded { font: 600 19px/1.2 Montserrat; letter-spacing: .32em; color: var(--bronze); text-transform: uppercase; }
-  .cid { font: italic 600 44px/1.1 Playfair; color: var(--ink); margin-top: 10px; }
+  .cid { font: italic 600 44px/1.1 Playfair; color: var(--ink); margin-top: 10px; white-space: nowrap; }
+  .cid .reg { font-weight: 500; color: var(--bronze); }
   .feliz { font: 400 116px/1 Vibes; color: var(--bronze); }
   .ano { font: 700 64px/1 Playfair; letter-spacing: .14em; color: var(--ink); text-transform: uppercase; }
   .num { font: 800 250px/.85 Playfair; letter-spacing: -.02em; filter: drop-shadow(0 10px 18px rgba(142,106,42,.28)); }
@@ -59,7 +60,7 @@
   body.feed .anel2 { width: 840px; height: 840px; right: -200px; top: 200px; }
   body.feed #foto { width: 700px; right: -130px; top: 300px; }
   body.feed .col { position: absolute; left: 64px; top: 236px; width: 600px; }
-  body.feed .cid { font-size: 46px; }
+  body.feed .cid { font-size: 42px; }
   body.feed .feliz { margin-top: 30px; margin-left: -4px; }
   body.feed .ano { margin-top: -6px; }
   body.feed .num { margin-top: 10px; margin-left: -6px; font-size: 196px; }
@@ -123,7 +124,7 @@
 <script>
   const q = new URLSearchParams(location.search);
   const f = q.get('f') || 'feed', c = q.get('c') || 'sjm';
-  document.getElementById('cidade').textContent = c === 'mangaratiba' ? 'Mangaratiba' : 'São João de Meriti';
+  document.getElementById('cidade').innerHTML = (c === 'mangaratiba' ? 'Mangaratiba' : 'São João de Meriti') + ' <span class="reg">e região</span>';
   if (f === 'story') { document.body.className = 'story'; document.documentElement.style.height = '1920px'; }
   const H = f === 'story' ? 1920 : 1350;
   // bokeh dourado, confete fino e brilhos (posições fixas: a arte sai sempre igual)
