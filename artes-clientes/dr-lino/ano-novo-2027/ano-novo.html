@@ -34,6 +34,17 @@
   .marca .nm { display: block; font: 600 1em/1 Playfair; letter-spacing: .05em; margin-top: .1em; }
   .marca .fi { display: block; height: 1.5px; width: 5.2em; margin: .32em auto 0; background: linear-gradient(90deg, rgba(201,162,78,0), #C9A24E, rgba(201,162,78,0)); }
 
+  /* logo do Portobello (sem fundo) ao lado da marca, separada por um fio dourado */
+  #porto { position: absolute; display: none; }
+  #porto img { display: block; height: 100%; }
+  #porto::before { content: ""; position: absolute; left: -34px; top: 8%; height: 84%; width: 1.5px;
+                   background: linear-gradient(180deg, rgba(201,162,78,0), #C9A24E, rgba(201,162,78,0)); }
+  body.porto #porto { display: block; }
+  body.porto .marca .fi { width: 3.4em; }
+  body.feed.porto #porto { left: 388px; top: 44px; height: 146px; }
+  body.story.porto .marca { left: 268px; right: auto; }
+  body.story.porto #porto { left: 622px; top: 124px; height: 166px; }
+  body.story.porto .baixo { left: 80px; right: 80px; }
   .ded { font: 600 19px/1.2 Montserrat; letter-spacing: .32em; color: var(--bronze); text-transform: uppercase; }
   .cid { font: italic 600 44px/1.1 Playfair; color: var(--ink); margin-top: 10px; white-space: nowrap; }
   .cid .reg { font-weight: 500; color: var(--bronze); }
@@ -107,8 +118,9 @@
     <span class="nm ouro">DR. LINO</span><span class="fi"></span>
   </div>
 
+  <div id="porto"><img src="logo-portobello-sem-fundo.png" alt="Portobello"></div>
   <div class="col">
-    <div class="ded">Aos pacientes e amigos de</div>
+    <div class="ded" id="ded">Aos pacientes e amigos de</div>
     <div class="cid" id="cidade">São João de Meriti</div>
     <div class="feliz">Feliz</div>
     <div class="ano">Ano Novo</div>
@@ -124,8 +136,14 @@
 <script>
   const q = new URLSearchParams(location.search);
   const f = q.get('f') || 'feed', c = q.get('c') || 'sjm';
-  document.getElementById('cidade').innerHTML = (c === 'mangaratiba' ? 'Mangaratiba' : 'São João de Meriti') + ' <span class="reg">e região</span>';
+  if (c === 'portobello') {
+    document.getElementById('ded').textContent = 'Aos funcionários e amigos do';
+    document.getElementById('cidade').innerHTML = 'Condomínio <span class="reg">Portobello</span>';
+    document.querySelector('.msg').innerHTML = 'Que o novo ano chegue com <em>saúde, paz e muitas conquistas</em> para você e sua família. Foi uma alegria cuidar de vocês em 2026.';
+  } else
+    document.getElementById('cidade').innerHTML = (c === 'mangaratiba' ? 'Mangaratiba' : 'São João de Meriti') + ' <span class="reg">e região</span>';
   if (f === 'story') { document.body.className = 'story'; document.documentElement.style.height = '1920px'; }
+  if (c === 'portobello') document.body.classList.add('porto');
   const H = f === 'story' ? 1920 : 1350;
   // bokeh dourado, confete fino e brilhos (posições fixas: a arte sai sempre igual)
   let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -139,6 +157,7 @@
   for (const [x0, y0, x1, y1] of conf) for (let i = 0; i < 22; i++) {
     const x = x0 + rnd() * (x1 - x0), y = y0 + rnd() * (y1 - y0), w = 4 + rnd() * 10, h = 2 + rnd() * 3, ang = rnd() * 180;
     const col = rnd() < .7 ? `hsl(${38 + rnd() * 8}, ${55 + rnd() * 20}%, ${50 + rnd() * 22}%)` : `hsl(220, 6%, ${70 + rnd() * 18}%)`;
+    if (c === 'portobello' && f === 'story' && x > 230 && x < 860 && y > 100 && y < 340) continue;  // não cobre as logos
     fx2.insertAdjacentHTML('beforeend', `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${col};border-radius:1px;transform:rotate(${ang}deg);opacity:.85"></div>`);
   }
   const bri = f === 'story' ? [[230, 640, 20], [860, 600, 16], [170, 1120, 14], [920, 1180, 22], [540, 300, 10]]

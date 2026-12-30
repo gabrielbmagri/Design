@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch();
-  for (const [c, nome] of [['sjm', 'sao-joao-de-meriti'], ['mangaratiba', 'mangaratiba']])
+  for (const [c, nome] of (process.argv[2] ? [process.argv.slice(2)] : [['sjm', 'sao-joao-de-meriti'], ['mangaratiba', 'mangaratiba'], ['portobello', 'portobello']]))
     for (const [f, h] of [['feed', 1350], ['story', 1920]]) {
       const p = await b.newPage({ viewport: { width: 1080, height: h } });
       await p.goto('file://' + process.cwd() + `/ano-novo.html?f=${f}&c=${c}`);
