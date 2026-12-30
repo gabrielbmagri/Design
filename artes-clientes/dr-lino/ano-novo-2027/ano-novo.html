@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Playfair; src: url(fonts/PlayfairDisplay.ttf); font-weight: 400 900; }
+  @font-face { font-family: Playfair; src: url(fonts/PlayfairDisplay-Italic.ttf); font-style: italic; font-weight: 400 900; }
+  @font-face { font-family: Montserrat; src: url("fonts/Montserrat[wght].ttf"); font-weight: 100 900; }
+  @font-face { font-family: Vibes; src: url(fonts/GreatVibes-Regular.ttf); }
+  :root {
+    --ivory: #FBF8F1; --champ: #F3EADA; --ink: #2E2A24; --gray: #6B655B; --bronze: #8E6A2A; --gold: #C9A24E;
+    --goldtxt: linear-gradient(180deg, #F1DDA0 0%, #D7B062 30%, #A97B2E 52%, #C99B48 70%, #F0D693 100%);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; font-family: Montserrat, sans-serif; color: var(--ink); }
+  body { background: radial-gradient(ellipse 90% 70% at 70% 35%, #FFFDF8 0%, var(--ivory) 45%, var(--champ) 100%); }
+  .page { position: relative; width: 1080px; height: 100%; overflow: hidden; }
+  .ouro { background: var(--goldtxt); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #fx { position: absolute; inset: 0; }
+  .bk { position: absolute; border-radius: 50%; }
+  .curva { position: absolute; fill: none; stroke: url(#gd); stroke-width: 2.4; }
+  .halo { position: absolute; border-radius: 50%;
+          background: radial-gradient(circle at 50% 45%, #FFF7E4 0%, #F6E7C3 48%, rgba(243,226,186,0) 71%); }
+  .anel { position: absolute; border-radius: 50%; border: 2px solid rgba(201,162,78,.55); }
+  .anel2 { position: absolute; border-radius: 50%; border: 1px dashed rgba(201,162,78,.45); }
+  #foto { position: absolute; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 86%); mask-image: linear-gradient(180deg, #000 58%, transparent 86%);
+          filter: drop-shadow(0 20px 30px rgba(142,106,42,.18)); }
+
+  /* marca pessoal: DL + DR. LINO, sem "Centro Médico", em dourado */
+  .marca { position: absolute; text-align: center; }
+  .mono { position: relative; display: inline-block; width: 1.15em; height: 1em; font: 600 1em/1 Playfair; }
+  .mono .d { position: absolute; left: 0; top: 0; }
+  .mono .l { position: absolute; left: .36em; top: .16em; font-size: .92em; }
+  .marca .nm { display: block; font: 600 1em/1 Playfair; letter-spacing: .05em; margin-top: .1em; }
+  .marca .fi { display: block; height: 1.5px; width: 5.2em; margin: .32em auto 0; background: linear-gradient(90deg, rgba(201,162,78,0), #C9A24E, rgba(201,162,78,0)); }
+
+  .ded { font: 600 19px/1.2 Montserrat; letter-spacing: .32em; color: var(--bronze); text-transform: uppercase; }
+  .cid { font: italic 600 44px/1.1 Playfair; color: var(--ink); margin-top: 10px; }
+  .feliz { font: 400 116px/1 Vibes; color: var(--bronze); }
+  .ano { font: 700 64px/1 Playfair; letter-spacing: .14em; color: var(--ink); text-transform: uppercase; }
+  .num { font: 800 250px/.85 Playfair; letter-spacing: -.02em; filter: drop-shadow(0 10px 18px rgba(142,106,42,.28)); }
+  .linha { display: flex; align-items: center; gap: 14px; }
+  .linha i { width: 80px; height: 1.5px; background: var(--gold); }
+  .linha b { width: 10px; height: 10px; transform: rotate(45deg); background: var(--gold); }
+  .msg { font: 500 26px/1.55 Montserrat; color: var(--gray); }
+  .msg em { font: italic 600 30px/1.3 Playfair; color: var(--bronze); }
+  .ass small { display: block; font: 700 15px/1 Montserrat; letter-spacing: .3em; color: var(--gray); }
+  .ass span { display: block; font: 400 66px/1 Vibes; color: var(--ink); margin-top: 12px; }
+  .faixa { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 18px;
+           background: linear-gradient(90deg, #A97B2E, #D9B866 30%, #F2DFA6 50%, #D9B866 70%, #A97B2E); color: #3B2C12;
+           font: italic 600 30px/1 Playfair; }
+  .faixa svg { width: 22px; height: 22px; }
+
+  /* ---------- FEED 1080×1350 ---------- */
+  body.feed .marca { left: 62px; top: 46px; font-size: 76px; }
+  body.feed .marca .nm { font-size: 32px; }
+  body.feed .halo { width: 900px; height: 900px; right: -230px; top: 170px; }
+  body.feed .anel { width: 760px; height: 760px; right: -160px; top: 240px; }
+  body.feed .anel2 { width: 840px; height: 840px; right: -200px; top: 200px; }
+  body.feed #foto { width: 700px; right: -130px; top: 300px; }
+  body.feed .col { position: absolute; left: 64px; top: 236px; width: 600px; }
+  body.feed .cid { font-size: 46px; }
+  body.feed .feliz { margin-top: 30px; margin-left: -4px; }
+  body.feed .ano { margin-top: -6px; }
+  body.feed .num { margin-top: 10px; margin-left: -6px; font-size: 196px; }
+  body.feed .linha { margin-top: 26px; }
+  body.feed .msg { margin-top: 22px; width: 470px; }
+  body.feed .ass { margin-top: 24px; }
+  body.feed .faixa { height: 92px; }
+
+  /* ---------- STORY 1080×1920 ---------- */
+  body.story { height: 1920px; } body.story .page { height: 1920px; }
+  body.story .marca { left: 0; right: 0; top: 130px; font-size: 84px; }
+  body.story .marca .nm { font-size: 34px; }
+  body.story .col { position: absolute; left: 0; right: 0; top: 372px; text-align: center; }
+  body.story .linha { justify-content: center; }
+  body.story .cid { font-size: 48px; }
+  body.story .feliz { margin-top: 30px; font-size: 124px; }
+  body.story .ano { margin-top: -6px; font-size: 68px; }
+  body.story .num { margin-top: 8px; font-size: 230px; }
+  body.story .halo { width: 860px; height: 860px; left: 110px; top: 880px; }
+  body.story .anel { width: 740px; height: 740px; left: 170px; top: 940px; }
+  body.story .anel2 { width: 820px; height: 820px; left: 130px; top: 900px; }
+  body.story #foto { width: 740px; left: 50%; transform: translateX(-50%); top: 920px; -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 74%); mask-image: linear-gradient(180deg, #000 50%, transparent 74%); }
+  body.story .baixo { position: absolute; left: 110px; right: 110px; top: 1462px; text-align: center; }
+  body.story .linha.b { margin-bottom: 20px; }
+  body.story .msg { font-size: 27px; }
+  body.story .ass { margin-top: 14px; } body.story .ass span { font-size: 62px; }
+  body.story .faixa { height: 190px; align-items: flex-start; padding-top: 44px; }
+</style>
+</head>
+<body class="feed">
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="gd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9CF8E"/><stop offset=".5" stop-color="#B8893B"/><stop offset="1" stop-color="#E9CF8E"/></linearGradient>
+</defs></svg>
+<div class="page">
+  <div id="fx"></div>
+  <svg class="curva" id="c1" style="right:-40px;top:-60px" width="460" height="200" viewBox="0 0 460 200"><path d="M20 0 C 90 120, 280 185, 460 150"/></svg>
+  <svg class="curva" id="c2" style="left:-30px;bottom:92px" width="240" height="200" viewBox="0 0 240 200"><path d="M0 40 C 60 100, 135 165, 215 200"/></svg>
+  <div class="halo"></div><div class="anel2"></div><div class="anel"></div>
+  <img id="foto" src="lino_busto.png" alt="Dr. Lino">
+  <div id="fx2"></div>
+
+  <div class="marca">
+    <span class="mono"><span class="d ouro">D</span><span class="l ouro">L</span></span>
+    <span class="nm ouro">DR. LINO</span><span class="fi"></span>
+  </div>
+
+  <div class="col">
+    <div class="ded">Aos pacientes e amigos de</div>
+    <div class="cid" id="cidade">São João de Meriti</div>
+    <div class="feliz">Feliz</div>
+    <div class="ano">Ano Novo</div>
+    <div class="num ouro">2027</div>
+    <div class="txt">
+      <div class="linha"><i></i><b></b><i></i></div>
+      <p class="msg">Que o novo ano chegue com <em>saúde, paz e muitas conquistas</em> para você e sua família. Obrigado pela confiança e pelo carinho de sempre.</p>
+      <div class="ass"><small>COM CARINHO,</small><span>Dr. Lino</span></div>
+    </div>
+  </div>
+  <div class="faixa"><svg viewBox="0 0 24 24" fill="#3B2C12"><path d="M12 1.5l2.2 8.3 8.3 2.2-8.3 2.2L12 22.5l-2.2-8.3L1.5 12l8.3-2.2z"/></svg>Um 2027 de muita saúde e paz<svg viewBox="0 0 24 24" fill="#3B2C12"><path d="M12 1.5l2.2 8.3 8.3 2.2-8.3 2.2L12 22.5l-2.2-8.3L1.5 12l8.3-2.2z"/></svg></div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const f = q.get('f') || 'feed', c = q.get('c') || 'sjm';
+  document.getElementById('cidade').textContent = c === 'mangaratiba' ? 'Mangaratiba' : 'São João de Meriti';
+  if (f === 'story') { document.body.className = 'story'; document.documentElement.style.height = '1920px'; }
+  const H = f === 'story' ? 1920 : 1350;
+  // bokeh dourado, confete fino e brilhos (posições fixas: a arte sai sempre igual)
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const fx = document.getElementById('fx'), fx2 = document.getElementById('fx2');
+  for (let i = 0; i < 26; i++) {
+    const r = 10 + rnd() * 70, x = rnd() * 1080, y = rnd() * H * 0.8, a = .10 + rnd() * .22, bl = rnd() * 6;
+    fx.insertAdjacentHTML('beforeend', `<div class="bk" style="left:${x-r}px;top:${y-r}px;width:${r*2}px;height:${r*2}px;
+      background:radial-gradient(circle at 40% 40%, rgba(255,240,200,${a+.15}), rgba(214,176,98,${a}) 55%, rgba(214,176,98,0) 72%);filter:blur(${bl}px)"></div>`);
+  }
+  const conf = f === 'story' ? [[60, 60, 980, 330], [60, 900, 1020, 1000]] : [[560, 40, 1060, 220], [20, 1000, 460, 1240]];
+  for (const [x0, y0, x1, y1] of conf) for (let i = 0; i < 22; i++) {
+    const x = x0 + rnd() * (x1 - x0), y = y0 + rnd() * (y1 - y0), w = 4 + rnd() * 10, h = 2 + rnd() * 3, ang = rnd() * 180;
+    const col = rnd() < .7 ? `hsl(${38 + rnd() * 8}, ${55 + rnd() * 20}%, ${50 + rnd() * 22}%)` : `hsl(220, 6%, ${70 + rnd() * 18}%)`;
+    fx2.insertAdjacentHTML('beforeend', `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${col};border-radius:1px;transform:rotate(${ang}deg);opacity:.85"></div>`);
+  }
+  const bri = f === 'story' ? [[230, 640, 20], [860, 600, 16], [170, 1120, 14], [920, 1180, 22], [540, 300, 10]]
+                            : [[600, 420, 18], [1010, 300, 14], [640, 760, 12], [1020, 820, 20], [500, 120, 10]];
+  for (const [x, y, z] of bri)
+    fx2.insertAdjacentHTML('beforeend', `<svg style="position:absolute;left:${x-z}px;top:${y-z}px" width="${z*2}" height="${z*2}" viewBox="-10 -10 20 20"><path d="M0 -10 Q1.2 -1.2 10 0 Q1.2 1.2 0 10 Q-1.2 1.2 -10 0 Q-1.2 -1.2 0 -10Z" fill="#C9A24E"/></svg>`);
+  if (f === 'story') {
+    const t = document.querySelector('.txt'); t.classList.add('baixo'); document.querySelector('.page').appendChild(t);
+    t.querySelector('.linha').classList.add('b');
+    document.getElementById('c2').style.bottom = '190px';
+  }
+</script>
+</body>
+</html>
