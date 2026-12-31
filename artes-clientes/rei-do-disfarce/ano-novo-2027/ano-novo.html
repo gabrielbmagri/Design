@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Playfair; src: url(fonts/PlayfairDisplay.ttf); font-weight: 400 900; }
+  @font-face { font-family: Playfair; src: url(fonts/PlayfairDisplay-Italic.ttf); font-style: italic; font-weight: 400 900; }
+  @font-face { font-family: Montserrat; src: url("fonts/Montserrat[wght].ttf"); font-weight: 100 900; }
+  @font-face { font-family: Vibes; src: url(fonts/GreatVibes-Regular.ttf); }
+  :root {
+    --cream: #F7F2E8; --sand: #EDE3D0; --olive: #67733F; --olive-d: #4A5430; --brown: #6A3B22; --brown-l: #8E5B36;
+    --ink: #2F2418; --gray: #6A5F52; --gold: #C59A45;
+    --goldtxt: linear-gradient(180deg, #EFD79A 0%, #D2A955 32%, #9E7128 54%, #C4943F 72%, #EBCF88 100%);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; font-family: Montserrat, sans-serif; color: var(--ink); }
+  body { background: radial-gradient(ellipse 90% 70% at 30% 30%, #FFFCF6 0%, var(--cream) 45%, var(--sand) 100%); }
+  .page { position: relative; width: 1080px; height: 100%; overflow: hidden; }
+  .ouro { background: var(--goldtxt); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bk { position: absolute; border-radius: 50%; }
+  .curva { position: absolute; fill: none; stroke-width: 2.4; }
+
+  /* foto em arco (mantém o sofá: ele está sentado, recorte solto ficaria flutuando) */
+  .arco { position: absolute; overflow: hidden; border-radius: 999px 999px 26px 26px; box-shadow: 0 30px 60px rgba(74,52,30,.25); }
+  .arco img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.04) contrast(1.03); }
+  .arco::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px rgba(255,248,230,.55); }
+  .moldura { position: absolute; border: 2px solid var(--gold); border-radius: 999px 999px 34px 34px; }
+  .bloco { position: absolute; border-radius: 999px 999px 30px 30px; background: var(--olive); opacity: .9; }
+
+  .logo { position: absolute; } .logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .ded { font: 700 19px/1.2 Montserrat; letter-spacing: .32em; color: var(--olive); text-transform: uppercase; }
+  .feliz { font: 400 128px/.8 Vibes; color: var(--brown); }
+  .num { font: 800 230px/.86 Playfair; letter-spacing: -.02em; filter: drop-shadow(0 10px 18px rgba(120,84,30,.28)); }
+  .linha { display: flex; align-items: center; gap: 14px; }
+  .linha i { width: 80px; height: 1.5px; background: var(--gold); }
+  .linha b { width: 10px; height: 10px; transform: rotate(45deg); background: var(--olive); }
+  .msg { font: 500 26px/1.55 Montserrat; color: var(--gray); }
+  .msg em { font: italic 700 30px/1.3 Playfair; color: var(--brown); }
+  .ass small { display: block; font: 700 15px/1 Montserrat; letter-spacing: .3em; color: var(--gray); }
+  .faixa { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 18px;
+           background: linear-gradient(90deg, var(--olive-d), var(--olive) 50%, var(--olive-d)); color: #F4EAD2; font: italic 600 30px/1 Playfair; }
+  .faixa::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #9E7128, #EBCF88 50%, #9E7128); }
+  .faixa svg { width: 22px; height: 22px; }
+
+  /* ---------- FEED 1080×1350 ---------- */
+  body.feed .bloco { width: 470px; height: 800px; right: 40px; top: 300px; }
+  body.feed .moldura { width: 490px; height: 840px; right: 98px; top: 228px; }
+  body.feed .arco { width: 450px; height: 800px; right: 118px; top: 248px; }
+  body.feed .logo { left: 60px; top: 50px; width: 280px; height: 238px; }
+  body.feed .col { position: absolute; left: 66px; top: 360px; width: 420px; }
+  body.feed .feliz { margin-top: 30px; margin-left: -4px; }
+  body.feed .num { margin-top: -22px; margin-left: -6px; font-size: 186px; }
+  body.feed .linha { margin-top: 30px; }
+  body.feed .msg { margin-top: 22px; width: 410px; }
+  body.feed .ass { margin-top: 26px; }
+  body.feed .faixa { height: 92px; }
+
+  /* ---------- STORY 1080×1920 ---------- */
+  body.story { height: 1920px; } body.story .page { height: 1920px; }
+  body.story .logo { left: 50%; transform: translateX(-50%); top: 120px; width: 250px; height: 214px; }
+  body.story .col { position: absolute; left: 0; right: 0; top: 372px; text-align: center; }
+  body.story .linha { justify-content: center; }
+  body.story .feliz { margin-top: 30px; font-size: 132px; }
+  body.story .num { margin-top: -18px; font-size: 200px; }
+  body.story .bloco { width: 540px; height: 740px; left: 330px; top: 862px; }
+  body.story .moldura { width: 560px; height: 790px; left: 240px; top: 800px; }
+  body.story .arco { width: 520px; height: 750px; left: 260px; top: 820px; }
+  body.story .arco img { object-position: 50% 20%; }
+  body.story .baixo { position: absolute; left: 100px; right: 100px; top: 1626px; text-align: center; }
+  body.story .linha.b { display: none; }
+  body.story .msg { font-size: 26px; }
+  body.story .faixa { height: 150px; align-items: flex-start; padding-top: 34px; }
+</style>
+</head>
+<body class="feed">
+<div class="page">
+  <div id="fx"></div>
+  <svg class="curva" id="c1" style="right:-40px;top:-60px;stroke:#C59A45" width="460" height="200" viewBox="0 0 460 200"><path d="M20 0 C 90 120, 280 185, 460 150"/></svg>
+  <svg class="curva" id="c2" style="left:-30px;bottom:92px;stroke:#67733F" width="240" height="200" viewBox="0 0 240 200"><path d="M0 40 C 60 100, 135 165, 215 200"/></svg>
+  <div class="bloco"></div><div class="moldura"></div>
+  <div class="arco"><img src="foto.jpg" alt="Rei do Disfarce"></div>
+  <div id="fx2"></div>
+  <div class="logo"><img src="logo-marrom.png" alt="Rei do Disfarce Barber"></div>
+
+  <div class="col">
+    <div class="ded">Aos clientes e amigos</div>
+    <div class="feliz">Feliz</div>
+    <div class="num ouro">2027</div>
+    <div class="txt">
+      <div class="linha"><i></i><b></b><i></i></div>
+      <p class="msg">Obrigado por cada corte, cada conversa e cada visita em 2026. Que o novo ano venha com <em>saúde, conquistas e muito estilo!</em></p>
+    </div>
+  </div>
+  <div class="faixa"><svg viewBox="0 0 24 24" fill="#EBCF88"><path d="M12 1.5l2.2 8.3 8.3 2.2-8.3 2.2L12 22.5l-2.2-8.3L1.5 12l8.3-2.2z"/></svg>Um 2027 de muito estilo pra você<svg viewBox="0 0 24 24" fill="#EBCF88"><path d="M12 1.5l2.2 8.3 8.3 2.2-8.3 2.2L12 22.5l-2.2-8.3L1.5 12l8.3-2.2z"/></svg></div>
+</div>
+<script>
+  const f = new URLSearchParams(location.search).get('f') || 'feed';
+  if (f === 'story') { document.body.className = 'story'; document.documentElement.style.height = '1920px'; }
+  const H = f === 'story' ? 1920 : 1350;
+  let s = 11; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const fx = document.getElementById('fx'), fx2 = document.getElementById('fx2');
+  for (let i = 0; i < 24; i++) {
+    const r = 10 + rnd() * 66, x = rnd() * 1080, y = rnd() * H * 0.8, a = .10 + rnd() * .2, bl = rnd() * 6;
+    fx.insertAdjacentHTML('beforeend', `<div class="bk" style="left:${x-r}px;top:${y-r}px;width:${r*2}px;height:${r*2}px;
+      background:radial-gradient(circle at 40% 40%, rgba(255,240,200,${a+.15}), rgba(205,165,85,${a}) 55%, rgba(205,165,85,0) 72%);filter:blur(${bl}px)"></div>`);
+  }
+  const zonas = f === 'story' ? [[60, 40, 1020, 330], [30, 820, 220, 1560], [880, 820, 1050, 1560]] : [[520, 30, 1060, 210], [20, 1020, 520, 1240]];
+  const cores = () => { const k = rnd(); return k < .5 ? `hsl(${38 + rnd() * 8}, ${55 + rnd() * 20}%, ${50 + rnd() * 18}%)` : k < .78 ? `hsl(76, ${22 + rnd() * 14}%, ${36 + rnd() * 14}%)` : `hsl(24, ${40 + rnd() * 15}%, ${30 + rnd() * 12}%)`; };
+  for (const [x0, y0, x1, y1] of zonas) for (let i = 0; i < 22; i++) {
+    const x = x0 + rnd() * (x1 - x0), y = y0 + rnd() * (y1 - y0), w = 4 + rnd() * 10, h = 2 + rnd() * 3, ang = rnd() * 180;
+    if (f === 'story' && x > 360 && x < 720 && y > 100 && y < 340) continue;   // não cobre a logo
+    fx2.insertAdjacentHTML('beforeend', `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${cores()};border-radius:1px;transform:rotate(${ang}deg);opacity:.85"></div>`);
+  }
+  const bri = f === 'story' ? [[230, 620, 20], [860, 590, 16], [150, 1150, 14], [940, 1000, 22]]
+                            : [[520, 330, 18], [1030, 260, 14], [470, 760, 12], [1040, 900, 20], [420, 120, 10]];
+  for (const [x, y, z] of bri)
+    fx2.insertAdjacentHTML('beforeend', `<svg style="position:absolute;left:${x-z}px;top:${y-z}px" width="${z*2}" height="${z*2}" viewBox="-10 -10 20 20"><path d="M0 -10 Q1.2 -1.2 10 0 Q1.2 1.2 0 10 Q-1.2 1.2 -10 0 Q-1.2 -1.2 0 -10Z" fill="#C59A45"/></svg>`);
+  if (f === 'story') {
+    const t = document.querySelector('.txt'); t.classList.add('baixo'); document.querySelector('.page').appendChild(t);
+    t.querySelector('.linha').classList.add('b');
+    document.getElementById('c2').style.bottom = '170px';
+  }
+</script>
+</body>
+</html>
