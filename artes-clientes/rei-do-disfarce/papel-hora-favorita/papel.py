@@ -39,7 +39,7 @@ def papel(W=1600, H=1420, seed=3):
     a = cv2.remap(a, gx, gy - dy, cv2.INTER_LINEAR); m = cv2.remap(m, gx, gy - dy, cv2.INTER_LINEAR)
     return a, m, W, H + 2 * pad
 
-def compoe(n, quad, crop, out):
+def compoe(n, quad, polegar, crop, out):
     foto = cv2.imread(f'{D}/f{n}.jpg'); h, w = foto.shape[:2]
     p, pm, W, H = papel(seed=n + 2)
     p = cv2.GaussianBlur(cv2.cvtColor(p, cv2.COLOR_RGB2BGR), (0, 0), 1.1)
@@ -63,10 +63,13 @@ def compoe(n, quad, crop, out):
     b = cv2.morphologyEx(b, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41)))
     cs, _ = cv2.findContours(b, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     b = np.zeros_like(b); cv2.drawContours(b, [max(cs, key=cv2.contourArea)], -1, 1, -1)   # unha e vãos preenchidos
-    hand = np.clip((gf(I, b.astype(np.float32), 7, 1e-3) - 0.2) / 0.6, 0, 1)
+    # só o POLEGAR fica na frente do papel (pinça: polegar na frente, demais dedos atrás)
+    pol = np.zeros_like(b); cv2.fillPoly(pol, [np.int32(polegar)], 1)
+    thumb = (b * pol).astype(np.float32)
+    hand = np.clip((gf(I, thumb, 5, 1e-3) - 0.2) / 0.6, 0, 1) * cv2.GaussianBlur(pol.astype(np.float32), (0, 0), 1.2)
     # sombra suave dos dedos sobre o papel
-    sh = cv2.GaussianBlur(np.roll(np.roll(hand, 14, 0), 10, 1), (0, 0), 14)
-    pw *= (1 - 0.35 * sh)[..., None]
+    sh = cv2.GaussianBlur(np.roll(np.roll(hand, 7, 0), 5, 1), (0, 0), 6)
+    pw *= (1 - 0.45 * sh)[..., None]
     al = (a * (1 - hand))[..., None]
     comp = foto.astype(np.float32) * (1 - al) + pw * al
     # sombra do papel na cena (bem leve, papel está no ar)
@@ -77,5 +80,10 @@ def compoe(n, quad, crop, out):
 
 if __name__ == '__main__':
     # quadriláteros: canto sup-esq, sup-dir, inf-dir, inf-esq (o papel sai de trás dos dedos)
-    compoe(1, [[712, 395], [1470, 372], [1486, 1072], [724, 1118]], (432, 0, 1068, 1899), f'{D}/rei-papel-1.jpg')
-    compoe(2, [[630, 568], [1400, 548], [1414, 1240], [642, 1286]], (432, 0, 1068, 1899), f'{D}/rei-papel-2.jpg')
+    # papel: a borda esquerda entra entre o polegar (frente) e os dedos (atrás); o lado livre cede um pouco
+    compoe(1, [[680, 385], [1458, 405], [1470, 1104], [692, 1112]],
+           [[650, 801], [690, 791], [712, 791], [724, 799], [730, 812], [725, 826], [710, 835], [690, 839], [650, 842]],
+           (432, 0, 1068, 1899), f'{D}/rei-papel-1.jpg')
+    compoe(2, [[622, 568], [1396, 588], [1406, 1276], [632, 1284]],
+           [[600, 990], [645, 981], [662, 980], [672, 985], [677, 995], [674, 1005], [664, 1012], [645, 1015], [600, 1020]],
+           (432, 0, 1068, 1899), f'{D}/rei-papel-2.jpg')

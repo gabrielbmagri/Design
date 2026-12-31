@@ -9,3 +9,9 @@ escrito à mão no lugar do que segurava a pessoa da imagem original. O @ é `@R
   corta em 9:16.
 - **Para rodar:** `python3 papel.py <pasta>`. A pasta precisa ter `f1.jpg`, `f2.jpg`, `skin1.npy`, `skin2.npy`
   e `fonts/`.
+
+## Pegada correta (pinça)
+A borda do papel entra entre o polegar e os outros dedos. Só o **polegar** fica na frente do papel; as pontas
+dos outros dedos ficam escondidas atrás, como na foto original. Por isso o polígono do polegar é marcado à mão
+em cada foto. O lado solto do papel cede um pouco para baixo, por causa do peso. Não deixar todos os dedos na
+frente: aí o papel parece flutuar.
