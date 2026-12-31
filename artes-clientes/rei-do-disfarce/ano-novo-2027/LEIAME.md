@@ -9,3 +9,5 @@ mensagem de Ano Novo do Dr. Lino (`artes-clientes/dr-lino/ano-novo-2027`).
 - **Foto em arco**, com moldura dourada e um bloco oliva atrás. Não usei recorte porque ele está sentado no sofá:
   sem o sofá, ficaria flutuando.
 - **Logo:** a logo oficial (`reels/projetos/rei-do-disfarce/logo.png`) recolorida em marrom (`logo-marrom.png`).
+- **Recesso:** um selo oliva com ícone de calendário, "ESTAMOS EM RECESSO · Nos encontramos dia **07/01**",
+  logo abaixo da mensagem.
